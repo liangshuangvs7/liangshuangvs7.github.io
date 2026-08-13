@@ -1,0 +1,2529 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>梁爽 Leon — 个人作品集</title>
+  <!-- ===== Favicon (内联 SVG，无需额外文件) ===== -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20fill='%230a0a0a'/%3E%3Ctext%20x='50'%20y='72'%20font-size='64'%20font-family='Georgia,serif'%20font-weight='bold'%20fill='%23dc2626'%20text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+  <!-- ===== SEO / 社交分享 ===== -->
+  <meta name="description" content="梁爽 Leon 个人作品集：品牌设计、活动视觉、游戏设计、文化研究。用设计连接文化与情感，让每个项目讲述独特的故事。">
+  <meta name="author" content="梁爽 Leon">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="梁爽 Leon — 个人作品集">
+  <meta property="og:description" content="品牌设计 · 活动视觉 · 游戏设计 · 文化研究">
+  <!-- 部署上线后，把下面 og:image / og:url 换成绝对地址，例如 https://你的域名/project_images/个人图片2.JPG -->
+  <meta property="og:image" content="project_images/个人图片2.JPG">
+  <meta property="og:url" content="https://your-domain.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    img, video { max-width: 100%; height: auto; display: block; }
+
+    :root {
+      --red: #dc2626;
+      --red-dark: #991b1b;
+      --red-glow: rgba(220, 38, 38, 0.15);
+      --black: #0a0a0a;
+      --dark: #111111;
+      --dark2: #1a1a1a;
+      --dark3: #222222;
+      --white: #f5f5f0;
+      --gray: #888888;
+      --gray-light: #aaaaaa;
+      --font-main: 'Outfit', 'Noto Sans SC', -apple-system, sans-serif;
+      --font-serif: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-main);
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== NOISE TEXTURE ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 256px 256px;
+    }
+
+    /* ===== NAVIGATION ===== */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 36px;
+      background: linear-gradient(180deg, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      font-weight: 900;
+      font-size: 18px;
+      color: var(--white);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      user-select: none;
+    }
+    .nav-logo span { color: var(--red); }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+    }
+
+    .nav-tab {
+      padding: 10px 22px;
+      border-radius: 0;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--gray-light);
+      font-family: var(--font-main);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      position: relative;
+      user-select: none;
+    }
+    .nav-tab::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: var(--red);
+      transition: width 0.3s ease;
+    }
+    .nav-tab:hover { color: var(--white); }
+    .nav-tab.active { color: var(--white); }
+    .nav-tab.active::after { width: 24px; }
+
+    .nav-right { width: 80px; }
+
+    /* ===== PAGE SECTIONS ===== */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      height: 100svh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--black);
+    }
+
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(220,38,38,0.08) 0%, transparent 60%);
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 60%, var(--black) 100%);
+    }
+
+    .hero-image {
+      position: absolute;
+      top: 0; right: 0;
+      width: 60%;
+      height: 100%;
+      background: url('project_images/个人图片2.JPG') center 20%/cover no-repeat;
+      opacity: 0.35;
+      mask-image: linear-gradient(90deg, transparent 0%, black 50%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 50%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1400px;
+      width: 100%;
+      padding: 0 60px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+    }
+
+    .hero-text { max-width: 650px; }
+
+    .hero-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(52px, 7.5vw, 110px);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+    .hero-title .highlight { color: var(--red); }
+
+    .hero-subtitle {
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--gray-light);
+      line-height: 1.7;
+      max-width: 480px;
+      margin-bottom: 36px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 32px;
+      background: var(--red);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-main);
+    }
+    .hero-cta:hover { background: var(--red-dark); transform: translateY(-2px); }
+    .hero-cta .arrow { font-size: 18px; transition: transform 0.3s; }
+    .hero-cta:hover .arrow { transform: translateX(4px); }
+
+    .hero-stats {
+      display: flex;
+      flex-direction: row;
+      gap: 48px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat-item {
+      text-align: left;
+    }
+    .stat-number {
+      font-family: var(--font-serif);
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-number .red { color: var(--red); }
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 8px;
+    }
+
+    /* ===== SECTION COMMON ===== */
+    .section {
+      padding: 100px 60px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+
+    .section-desc {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--gray-light);
+      line-height: 1.8;
+      max-width: 600px;
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: var(--red);
+      margin: 40px 0;
+    }
+
+    /* ===== HOME: FEATURED PROJECTS ===== */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 60px;
+    }
+
+    .featured-item {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.5s ease;
+    }
+    .featured-item:hover { transform: scale(0.98); }
+    .featured-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+    .featured-item:hover img { transform: scale(1.05); }
+
+    .featured-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 30px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.85));
+      transform: translateY(20px);
+      opacity: 0;
+      transition: all 0.4s ease;
+    }
+    .featured-item:hover .featured-overlay {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .featured-overlay .fo-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 8px;
+    }
+    .featured-overlay h3 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .featured-overlay p {
+      font-size: 13px;
+      color: var(--gray-light);
+      line-height: 1.5;
+    }
+
+    /* ===== HOME: QUOTE SECTION ===== */
+    .quote-section {
+      padding: 120px 60px;
+      text-align: center;
+      position: relative;
+    }
+    .quote-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 60px;
+      background: var(--red);
+    }
+    .quote-text {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1.3;
+      max-width: 800px;
+      margin: 0 auto 20px;
+    }
+    .quote-author {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    /* ===== HOME: ALL PROJECTS STRIP ===== */
+    .projects-strip {
+      padding: 80px 0;
+      overflow: hidden;
+    }
+    .strip-header {
+      padding: 0 60px;
+      margin-bottom: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .strip-header h2 {
+      font-family: var(--font-serif);
+      font-size: 42px;
+      font-weight: 900;
+    }
+    .strip-header a {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--red);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .strip-scroll {
+      display: flex;
+      gap: 20px;
+      padding: 0 60px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .strip-scroll::-webkit-scrollbar { display: none; }
+
+    .strip-card {
+      flex-shrink: 0;
+      width: 340px;
+      scroll-snap-align: start;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .strip-card:hover { transform: translateY(-6px); }
+    .strip-card-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .strip-card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s;
+    }
+    .strip-card:hover .strip-card-img img { transform: scale(1.06); }
+    .strip-card-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 6px;
+    }
+    .strip-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .strip-card p {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    /* ===== ABOUT PAGE ===== */
+    .about-hero {
+      height: 70vh;
+      min-height: 500px;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 60px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('project_images/个人图片2.JPG') center/cover no-repeat;
+      opacity: 0.2;
+    }
+    .about-hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, var(--black) 0%, transparent 30%, var(--black) 100%);
+    }
+    .about-hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    .about-hero-content .hero-label { margin-bottom: 16px; }
+    .about-hero-content h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(56px, 8vw, 120px);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -2px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      padding: 80px 60px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .about-text h3 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .about-text p {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--gray-light);
+      margin-bottom: 18px;
+    }
+
+    .about-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+    .info-block h4 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+    .info-block p {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    /* Timeline */
+    .timeline-section {
+      padding: 80px 60px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .timeline {
+      margin-top: 40px;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 30px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--dark3);
+      transition: background 0.3s;
+    }
+    .timeline-item:hover { background: var(--dark); padding-left: 16px; }
+    .timeline-year {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: 1px;
+      padding-top: 2px;
+    }
+    .timeline-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .timeline-desc {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    /* Skills */
+    .skills-section {
+      padding: 80px 60px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 40px;
+    }
+    .skill-tag {
+      padding: 12px 28px;
+      border: 1px solid var(--dark3);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray-light);
+      transition: all 0.3s;
+      cursor: default;
+    }
+    .skill-tag:hover {
+      border-color: var(--red);
+      color: var(--white);
+      background: var(--red-glow);
+    }
+
+    /* ===== ARTICLES PAGE ===== */
+    .articles-hero {
+      height: 50vh;
+      min-height: 400px;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 60px 60px;
+      position: relative;
+    }
+    .articles-hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('project_images/越秀山体育场.png') center/cover no-repeat;
+      opacity: 0.25;
+    }
+    .articles-hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, var(--black) 0%, transparent 40%, var(--black) 100%);
+    }
+
+    .articles-featured {
+      padding: 80px 60px;
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .af-image {
+      width: 100%;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+    .af-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    .af-content .section-label { margin-bottom: 12px; }
+    .af-content h2 {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .af-content p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--gray-light);
+      margin-bottom: 16px;
+    }
+    .af-content h4 {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin: 28px 0 12px;
+    }
+
+    .articles-list {
+      padding: 40px 60px 80px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .article-row {
+      display: grid;
+      grid-template-columns: 200px 1fr auto;
+      gap: 30px;
+      align-items: center;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--dark3);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .article-row:hover { padding-left: 16px; }
+    .article-row-img {
+      width: 200px;
+      height: 130px;
+      overflow: hidden;
+    }
+    .article-row-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .article-row:hover .article-row-img img { transform: scale(1.05); }
+    .article-row-info .ar-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 6px;
+    }
+    .article-row-info h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .article-row-info p {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+    .article-row-arrow {
+      font-size: 24px;
+      color: var(--gray);
+      transition: all 0.3s;
+    }
+    .article-row:hover .article-row-arrow { color: var(--red); transform: translateX(6px); }
+
+    /* ===== WORKS PAGE ===== */
+    .works-hero {
+      height: 50vh;
+      min-height: 400px;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 60px 60px;
+      position: relative;
+    }
+    .works-hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('project_images/寻味增城.jpg') center/cover no-repeat;
+      opacity: 0.15;
+    }
+    .works-hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, var(--black) 0%, transparent 40%, var(--black) 100%);
+    }
+
+    .works-categories {
+      padding: 40px 60px;
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cat-btn {
+      padding: 10px 24px;
+      border: 1px solid var(--dark3);
+      background: transparent;
+      color: var(--gray-light);
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: var(--font-main);
+      transition: all 0.3s;
+    }
+    .cat-btn:hover, .cat-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    .works-grid {
+      padding: 20px 60px 80px;
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 30px;
+    }
+    .work-card {
+      cursor: pointer;
+      transition: transform 0.4s;
+    }
+    .work-card:hover { transform: translateY(-6px); }
+    .work-card .wc-image {
+      width: 100%;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .work-card .wc-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s;
+    }
+    .work-card:hover .wc-image img { transform: scale(1.06); }
+    .work-card .wc-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 6px;
+    }
+    .work-card .wc-body h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .work-card .wc-body p {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+    .work-tags {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .work-tag {
+      padding: 4px 12px;
+      border: 1px solid var(--dark3);
+      border-radius: 0;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--gray);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      padding: 80px 60px 40px;
+      border-top: 1px solid var(--dark3);
+    }
+    .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .footer-brand h2 {
+      font-family: var(--font-serif);
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      line-height: 1.1;
+    }
+    .footer-brand h2 span { color: var(--red); }
+    .footer-links {
+      display: flex;
+      gap: 60px;
+    }
+    .footer-col h4 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 16px;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 14px;
+      color: var(--gray-light);
+      text-decoration: none;
+      margin-bottom: 10px;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--red); }
+    .footer-copy {
+      width: 100%;
+      text-align: center;
+      font-size: 12px;
+      color: var(--gray);
+      margin-top: 40px;
+      padding-top: 30px;
+      border-top: 1px solid var(--dark3);
+    }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.95);
+      z-index: 10000;
+      display: none;
+      overflow-y: auto;
+      padding: 60px 20px;
+    }
+    .modal-overlay.active { display: block; }
+    .modal-content {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .modal-close-btn {
+      position: fixed;
+      top: 24px; right: 36px;
+      width: 48px; height: 48px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+      color: var(--white);
+      font-size: 22px;
+      cursor: pointer;
+      z-index: 10001;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close-btn:hover { background: var(--red); border-color: var(--red); }
+    .modal-hero-img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+    .modal-hero-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .modal-header-info {
+      margin-bottom: 40px;
+    }
+    .modal-header-info .mh-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+    .modal-header-info h2 {
+      font-family: var(--font-serif);
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .modal-header-info p {
+      font-size: 16px;
+      color: var(--gray-light);
+      line-height: 1.7;
+    }
+    .modal-body { padding-bottom: 60px; }
+    .modal-body h4 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin: 40px 0 16px;
+    }
+    .modal-body p {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--gray-light);
+      margin-bottom: 16px;
+    }
+    .modal-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .modal-gallery img {
+      width: 100%;
+      border-radius: 0;
+    }
+    .modal-gallery img.full-width {
+      grid-column: 1 / -1;
+    }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes slideLeft {
+      from { opacity: 0; transform: translateX(60px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideRight {
+      from { opacity: 0; transform: translateX(-60px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(60px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes heroTextReveal {
+      from { opacity: 0; transform: translateY(50px); filter: blur(4px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    @keyframes lineGrow {
+      from { width: 0; }
+      to { width: 60px; }
+    }
+    @keyframes stripScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes parallaxSlow {
+      from { transform: translateY(0); }
+      to { transform: translateY(-20px); }
+    }
+
+    /* Animation base classes */
+    .anim {
+      opacity: 0;
+      transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+    }
+    .anim.visible { opacity: 1; }
+
+    .anim-up { transform: translateY(30px); }
+    .anim-up.visible { transform: translateY(0); }
+
+    .anim-down { transform: translateY(-20px); }
+    .anim-down.visible { transform: translateY(0); }
+
+    .anim-left { transform: translateX(40px); }
+    .anim-left.visible { transform: translateX(0); }
+
+    .anim-right { transform: translateX(-40px); }
+    .anim-right.visible { transform: translateX(0); }
+
+    .anim-scale { transform: scale(0.95); }
+    .anim-scale.visible { transform: scale(1); }
+
+    .anim-blur { filter: blur(4px); }
+    .anim-blur.visible { filter: blur(0); }
+
+    /* Stagger delays */
+    .delay-1 { transition-delay: 0.1s !important; }
+    .delay-2 { transition-delay: 0.2s !important; }
+    .delay-3 { transition-delay: 0.3s !important; }
+    .delay-4 { transition-delay: 0.4s !important; }
+    .delay-5 { transition-delay: 0.5s !important; }
+    .delay-6 { transition-delay: 0.6s !important; }
+
+    /* Hero entrance animations */
+    .hero-label { animation: heroTextReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+    .hero-title { animation: heroTextReveal 1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both; }
+    .hero-subtitle { animation: heroTextReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both; }
+    .hero-cta { animation: heroTextReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both; }
+    .hero-stats { animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) 1s both; }
+    .hero-image { animation: fadeIn 1.5s ease 0.3s both; }
+
+    /* Parallax backgrounds */
+    .parallax-bg {
+      transition: transform 0.1s linear;
+      will-change: transform;
+    }
+
+    /* Auto-scrolling strip */
+    .strip-scroll {
+      overflow: hidden !important;
+    }
+    .strip-scroll-inner {
+      display: flex;
+      gap: 20px;
+      animation: stripScroll 40s linear infinite;
+      width: max-content;
+    }
+    .strip-scroll-inner:hover {
+      animation-play-state: paused;
+    }
+
+    /* Image reveal effect */
+    .img-reveal {
+      position: relative;
+      overflow: hidden;
+    }
+    .img-reveal::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--black);
+      transform: translateX(0);
+      transition: transform 1s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+    .img-reveal.visible::after {
+      transform: translateX(101%);
+    }
+
+    /* Line animation */
+    .divider {
+      width: 0;
+      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .divider.visible {
+      width: 60px;
+    }
+
+    /* Timeline item animation */
+    .timeline-item {
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Work card animation */
+    .work-card {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .work-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Featured item animation */
+    .featured-item {
+      opacity: 0;
+      transform: scale(0.95);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .featured-item.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Article row animation */
+    .article-row {
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .article-row.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Skill tag animation */
+    .skill-tag {
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .skill-tag.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Section label animation */
+    .section-label {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .section-label.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Section title animation */
+    .section-title {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .section-title.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Page transition */
+    .page {
+      animation: fadeIn 0.5s ease;
+    }
+
+    /* Smooth scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeIn 1s ease 1.5s both;
+    }
+    .scroll-indicator span {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--red), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* Counter animation for stats */
+    .stat-number {
+      transition: all 0.3s ease;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .featured-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .articles-featured { grid-template-columns: 1fr; }
+      .hero-stats { gap: 32px; }
+      .stat-number { font-size: 36px; }
+    }
+    @media (max-width: 768px) {
+      .nav { padding: 12px 16px; }
+      .nav-right { display: none; }
+      .nav-logo { font-size: 16px; letter-spacing: 2px; }
+      .nav-tab { padding: 8px 9px; font-size: 11px; letter-spacing: 0; }
+      .hero { min-height: 520px; }
+      .hero-content { padding: 90px 24px 40px; align-items: flex-start; }
+      .section { padding: 60px 24px; }
+      .featured-grid { grid-template-columns: 1fr; }
+      .featured-item { aspect-ratio: 4 / 5; }
+      .quote-section { padding: 80px 24px; }
+      .strip-header { padding: 0 24px; }
+      .strip-scroll { padding: 0 24px; }
+      .strip-card { width: 280px; }
+      .about-hero { padding: 0 24px 40px; }
+      .about-grid { padding: 40px 24px; }
+      .timeline-section { padding: 40px 24px; }
+      .skills-section { padding: 40px 24px; }
+      .articles-hero { padding: 0 24px 40px; }
+      .articles-featured { padding: 40px 24px; }
+      .articles-list { padding: 20px 24px 60px; }
+      .article-row { grid-template-columns: 1fr; gap: 12px; }
+      .article-row-img { width: 100%; height: 180px; }
+      .article-row-arrow { display: none; }
+      .works-hero { padding: 0 24px 40px; }
+      .works-categories { padding: 20px 24px; }
+      .works-grid { padding: 20px 24px 60px; grid-template-columns: 1fr; }
+      .footer { padding: 60px 24px 30px; }
+      .footer-inner { flex-direction: column; }
+      .footer-links { flex-direction: column; gap: 30px; }
+      .modal-header-info h2 { font-size: 28px; }
+      .hero-stats { gap: 24px; flex-wrap: wrap; }
+      .stat-number { font-size: 32px; }
+    }
+
+    @media (max-width: 480px) {
+      .nav { padding: 10px 12px; }
+      .nav-logo { font-size: 15px; letter-spacing: 1px; }
+      .nav-tab { padding: 6px 7px; font-size: 10px; letter-spacing: 0; }
+      .hero { min-height: 480px; }
+      .hero-content { padding: 76px 18px 36px; }
+      .hero-title { font-size: clamp(40px, 12vw, 58px); }
+      .section { padding: 50px 18px; }
+      .hero-stats { gap: 18px; }
+      .stat-number { font-size: 28px; }
+      .featured-item { aspect-ratio: 1 / 1; }
+      .strip-card { width: 240px; }
+      .footer { padding: 50px 18px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav">
+    <div class="nav-logo" onclick="switchTab('home')">L<span>E</span>ON</div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-tab="home" onclick="switchTab('home')">首页</button>
+      <button class="nav-tab" data-tab="about" onclick="switchTab('about')">关于我</button>
+      <button class="nav-tab" data-tab="articles" onclick="switchTab('articles')">我的文章</button>
+      <button class="nav-tab" data-tab="works" onclick="switchTab('works')">我的作品</button>
+    </div>
+    <div class="nav-right"></div>
+  </nav>
+
+  <!-- ==================== HOME PAGE ==================== -->
+  <section class="page active" id="page-home">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-image"></div>
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="hero-label">个人作品集 · 2019 – 2026</div>
+          <h1 class="hero-title">梁爽<br><span class="highlight">Leon</span></h1>
+          <p class="hero-subtitle">品牌设计 · 活动视觉 · 游戏设计 · 文化研究<br>用设计连接文化与情感，让每个项目讲述独特的故事。</p>
+          <button class="hero-cta" onclick="switchTab('works')">
+            查看作品集 <span class="arrow">→</span>
+          </button>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-number"><span class="red">14</span></div>
+              <div class="stat-label">完成项目</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number"><span class="red">6</span></div>
+              <div class="stat-label">设计领域</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number"><span class="red">20</span></div>
+              <div class="stat-label">获奖荣誉</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured Projects -->
+    <div class="section">
+      <div class="section-label anim-up">精选项目</div>
+      <h2 class="section-title anim-up delay-1">代表性作品</h2>
+      <p class="section-desc anim-up delay-2">从品牌升级到活动视觉，从游戏设计到文化研究，每一个项目都是一次独特的创作旅程。</p>
+      <div class="divider anim-up delay-3"></div>
+
+      <div class="featured-grid">
+        <div class="featured-item anim-scale delay-1" onclick="openModal('modal-2')">
+          <img src="project_images/萄你喜欢.jpg" alt="萄你喜欢">
+          <div class="featured-overlay">
+            <div class="fo-tag">品牌设计 · 2024</div>
+            <h3>萄你喜欢</h3>
+            <p>葡式糕点品牌升级全案</p>
+          </div>
+        </div>
+        <div class="featured-item anim-scale delay-2" onclick="openModal('modal-3')">
+          <img src="project_images/榄菊趣玩.jpg" alt="榄菊趣玩">
+          <div class="featured-overlay">
+            <div class="fo-tag">品牌活动 · 2024</div>
+            <h3>榄菊趣玩 · 驱蚊行动</h3>
+            <p>IP形象与品牌活动设计</p>
+          </div>
+        </div>
+        <div class="featured-item anim-scale delay-3" onclick="openModal('modal-7')">
+          <img src="project_images/球衣设计.jpg" alt="球衣设计">
+          <div class="featured-overlay">
+            <div class="fo-tag">研究设计 · 2025</div>
+            <h3>球衣调研与设计</h3>
+            <p>广州足球文化视觉表达</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quote -->
+    <div class="quote-section anim-up">
+      <p class="quote-text">"设计不仅是视觉的呈现，更是文化与情感的传递。"</p>
+      <p class="quote-author">— 梁爽 Leon</p>
+    </div>
+
+    <!-- All Projects Strip -->
+    <div class="projects-strip">
+      <div class="strip-header">
+        <h2 class="anim-up">全部作品</h2>
+        <a class="anim-up delay-1" onclick="switchTab('works')">查看全部 →</a>
+      </div>
+      <div class="strip-scroll">
+        <div class="strip-card" onclick="openModal('modal-1')">
+          <div class="strip-card-img"><img src="project_images/节目单.JPG" alt="阿卡贝拉"></div>
+          <div class="strip-card-tag">活动设计 · 2024</div>
+          <h3>阿卡贝拉之声</h3>
+          <p>音乐会活动视觉设计方案</p>
+        </div>
+        <div class="strip-card" onclick="openModal('modal-4')">
+          <div class="strip-card-img"><img src="project_images/赛博朋克首页.png" alt="网页设计"></div>
+          <div class="strip-card-tag">网页设计 · 2025</div>
+          <h3>网页与宣传设计</h3>
+          <p>响应式网页与周边物料设计</p>
+        </div>
+        <div class="strip-card" onclick="openModal('modal-5')">
+          <div class="strip-card-img"><img src="project_images/音乐品牌首图.jpg" alt="万有音力"></div>
+          <div class="strip-card-tag">品牌设计 · 2022</div>
+          <h3>万有音力 SOUNOWER</h3>
+          <p>音乐售卖传播平台品牌设计</p>
+        </div>
+        <div class="strip-card" onclick="openModal('modal-6')">
+          <div class="strip-card-img"><img src="project_images/寻味增城.jpg" alt="寻味增城"></div>
+          <div class="strip-card-tag">游戏设计 · 2023</div>
+          <h3>寻味增城</h3>
+          <p>横版闯关游戏设计</p>
+        </div>
+        <div class="strip-card" onclick="openModal('modal-8')">
+          <div class="strip-card-img"><img src="project_images/IP形象.jpg" alt="IP形象"></div>
+          <div class="strip-card-tag">其他作品</div>
+          <h3>IP形象设计</h3>
+          <p>角色概念与三视图设计</p>
+        </div>
+        <div class="strip-card" onclick="openModal('modal-13')">
+          <div class="strip-card-img"><img src="project_images/工具物馆.jpg" alt="工具物馆"></div>
+          <div class="strip-card-tag">其他作品</div>
+          <h3>工具物馆 · 概念书</h3>
+          <p>手作书工艺与工具介绍</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT PAGE ==================== -->
+  <section class="page" id="page-about">
+    <div class="about-hero">
+      <div class="about-hero-bg"></div>
+      <div class="about-hero-content">
+        <div class="hero-label">关于我</div>
+        <h1>梁爽<br>Leon</h1>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text anim-up">
+        <h3 class="anim-up">个人简述</h3>
+        <p>本人作为一名跨领域创作者，具备扎实的设计专业背景，活跃于品牌策划、视觉传达、游戏设计与文化研究等多元领域。2019至2026年间，通过多个实际项目积累了丰富的实践经验，涵盖品牌升级、活动策划、IP形象塑造、网页与游戏场景设计以及文化研究等多个方向。</p>
+        <p>在创作实践中，我注重将文化内涵与视觉美学相融合，让作品不仅具有功能性，更能传递情感与故事。无论是为老字号葡式糕点品牌进行品牌升级，还是为本土品牌策划夏日驱蚊活动，我都力求通过创意为品牌注入新的生命力，在传统与现代、文化与消费之间搭建桥梁。</p>
+        <p>在研究方面，我关注创意实践与社会文化之间的关系。我曾以球衣设计为切入点，探讨其在社区足球文化建构中的作用与潜力，尝试以设计思维为文化传播提供新的视角与方法。</p>
+      </div>
+      <div>
+        <div class="about-info-grid">
+          <div class="info-block">
+            <h4>姓名</h4>
+            <p>梁爽 Leon</p>
+          </div>
+          <div class="info-block">
+            <h4>年龄</h4>
+            <p>25岁</p>
+          </div>
+          <div class="info-block">
+            <h4>所在地</h4>
+            <p>广州</p>
+          </div>
+          <div class="info-block">
+            <h4>学历</h4>
+            <p>澳门理工大学 硕士</p>
+          </div>
+          <div class="info-block">
+            <h4>专业</h4>
+            <p>跨领域艺术 / 视觉传达设计</p>
+          </div>
+          <div class="info-block">
+            <h4>状态</h4>
+            <p>随时到岗</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-section">
+      <div class="section-label anim-up">经历</div>
+      <h2 class="section-title anim-up delay-1">教育经历</h2>
+      <div class="divider anim-up delay-2"></div>
+
+      <div class="timeline">
+        <div class="timeline-item delay-1">
+          <div class="timeline-year">2023 – 2025</div>
+          <div>
+            <div class="timeline-title">澳门理工大学 · 跨领域艺术（硕士）</div>
+            <div class="timeline-desc">主修课程：文化创意与艺术管理、当代视觉艺术、展演策划与营销研究、艺术与人文思想等。</div>
+          </div>
+        </div>
+        <div class="timeline-item delay-2">
+          <div class="timeline-year">2019 – 2023</div>
+          <div>
+            <div class="timeline-title">广东财经大学华商学院 · 视觉传达设计（学士）</div>
+            <div class="timeline-desc">主修课程：字体设计、版式设计、摄影基础、标志设计、插画设计、展示设计、包装设计、书籍设计、广告设计、海报设计等。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-section">
+      <div class="section-label anim-up">经历</div>
+      <h2 class="section-title anim-up delay-1">工作 / 项目经验</h2>
+      <div class="divider anim-up delay-2"></div>
+
+      <div class="timeline">
+        <div class="timeline-item delay-1">
+          <div class="timeline-year">2026.05 – 07</div>
+          <div>
+            <div class="timeline-title">广州白云五号商业发展有限公司 · 策划专员</div>
+            <div class="timeline-desc">负责项目设计和设计对接与落地执行，拆解策划方案视觉需求，跟进各类线下物料设计定稿。参与商业活动策划方案研讨编制。</div>
+          </div>
+        </div>
+        <div class="timeline-item delay-2">
+          <div class="timeline-year">2024.07 – 2025.04</div>
+          <div>
+            <div class="timeline-title">社区足球文化设计与传播 · 体育文化设计</div>
+            <div class="timeline-desc">基于地域文化调研，剖析广州地域文化内核，结合地域文化进行 LOGO、字体与球衣视觉等的视觉方案设计产出。</div>
+          </div>
+        </div>
+        <div class="timeline-item delay-3">
+          <div class="timeline-year">2024.01 – 06</div>
+          <div>
+            <div class="timeline-title">《阿卡贝拉之声》音乐会 · 视觉设计</div>
+            <div class="timeline-desc">澳门项目团队核心成员，负责音乐会整体主视觉、舞台视觉设计与视觉规范落地。</div>
+          </div>
+        </div>
+        <div class="timeline-item delay-4">
+          <div class="timeline-year">2024.03 – 05</div>
+          <div>
+            <div class="timeline-title">金燕西洋牛油糕葡式食品 · 品牌全案设计</div>
+            <div class="timeline-desc">负责澳门老字号糕点品牌视觉升级，完成LOGO、包装、周边及小程序原型设计。</div>
+          </div>
+        </div>
+        <div class="timeline-item delay-5">
+          <div class="timeline-year">2023.02 – 06</div>
+          <div>
+            <div class="timeline-title">森劢广告设计有限公司 · 设计实习生</div>
+            <div class="timeline-desc">熟练使用PS/AI/ID等软件，完成线下广告物料设计，进行海报、展板、宣传册等设计产出工作。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skills-section">
+      <div class="section-label anim-up">能力</div>
+      <h2 class="section-title anim-up delay-1">技能特长</h2>
+      <div class="divider anim-up delay-2"></div>
+      <div class="skills-grid">
+        <span class="skill-tag delay-1">Photoshop</span>
+        <span class="skill-tag delay-2">Illustrator</span>
+        <span class="skill-tag delay-3">InDesign</span>
+        <span class="skill-tag delay-4">Premiere</span>
+        <span class="skill-tag delay-5">After Effects</span>
+        <span class="skill-tag delay-6">Blender</span>
+        <span class="skill-tag delay-6">Unity 2D</span>
+        <span class="skill-tag">品牌视觉</span>
+        <span class="skill-tag">UI 设计</span>
+        <span class="skill-tag">海报设计</span>
+        <span class="skill-tag">包装设计</span>
+        <span class="skill-tag">插画</span>
+        <span class="skill-tag">展示设计</span>
+        <span class="skill-tag">展演策划</span>
+        <span class="skill-tag">视觉统筹</span>
+        <span class="skill-tag">团队管理</span>
+        <span class="skill-tag">项目执行</span>
+      </div>
+    </div>
+
+    <div class="quote-section">
+      <p class="quote-text">"具备本硕系统设计教育背景与丰富赛事获奖经验，对视觉设计高度敏感，审美与执行能力兼备。"</p>
+      <p class="quote-author">— 自我评价</p>
+    </div>
+  </section>
+
+  <!-- ==================== ARTICLES PAGE ==================== -->
+  <section class="page" id="page-articles">
+    <div class="articles-hero">
+      <div class="articles-hero-bg"></div>
+      <div>
+        <div class="hero-label">我的文章</div>
+        <h1 class="hero-title" style="font-size: clamp(42px, 6vw, 80px);">项目案例<br>与研究</h1>
+      </div>
+    </div>
+
+    <!-- Featured Article -->
+    <div class="articles-featured">
+      <div class="af-image img-reveal anim-scale">
+        <img src="project_images/越秀山体育场.png" alt="越秀山体育场">
+      </div>
+      <div class="af-content anim-up delay-2">
+        <div class="section-label">硕士论文 · 2025</div>
+        <h2>社区足球文化中的球衣设计<br>与传播研究</h2>
+        <p style="font-style: italic; color: var(--gray-light); font-size: 15px; margin-bottom: 6px;">——以越秀山体育场为例</p>
+        <p style="font-style: italic; color: var(--gray); font-size: 13px; margin-bottom: 20px;">澳门理工大学 · 跨领域艺术硕士</p>
+        <p>随着《全民健身计划》和"健康中国2030"等政策的推动，社区体育文化成为促进居民健康与社会参与的重要路径。广州因其社区足球文化历史悠久，以越秀山体育场为代表，承载着深厚的城市记忆与球迷情感。然而，近年受疫情与职业足球发展困境影响，社区足球文化面临参与度下降与文化认同感减弱等挑战。</p>
+
+        <h4>研究框架</h4>
+        <p>本研究以社会认同理论与球衣设计的发展演变的设计类型为框架，基于球衣设计的视角，探讨其在越秀山社区足球文化建构中的作用与潜力。透过文献分析、问卷调查、田野调查、视觉分析与设计实验等方法，梳理球衣作为文化符号在强化社区情感连结与重塑集体记忆中的价值。</p>
+
+        <h4>实地考察与发现</h4>
+        <p>通过实地考察，梳理球衣作为文化符号在强化社区情感连结与重塑集体记忆中的价值。提取出越秀山体育场对于广州足球文化的"家"情感属性。本地社区群体对于越秀山体育场的情感具有强烈的"家"的归属感。调研发现约60%的人群认为广州足球的代表色是红色，球衣已然成为重要的文化载体。</p>
+
+        <h4>设计实践</h4>
+        <p>球衣配色选用暗红色（#932D1D）为主体，辅以乳白色（#E7DCCC）与黑色（#000000）作为点缀色。徽章设计融合五羊雕像、"GZ"字样、圣心大教堂彩色玻璃色块结构与体育场俯视外形特征。字体设计灵感来源于广州红专厂的复古工业风格，采用断点设计的无衬线繁体字体。通过设计驱动的方式，为社区健康推广与体育文化建设提供新思路。</p>
+      </div>
+    </div>
+
+    <!-- Article List -->
+    <div class="articles-list">
+      <div class="section-label anim-up" style="margin-bottom: 30px;">更多项目</div>
+
+      <div class="article-row delay-1" onclick="openModal('modal-1')">
+        <div class="article-row-img"><img src="project_images/节目单.JPG" alt="阿卡贝拉"></div>
+        <div class="article-row-info">
+          <div class="ar-tag">活动设计 · 2024</div>
+          <h3>阿卡贝拉之声</h3>
+          <p>音乐会活动视觉设计方案。主视觉延续橙渐变旋律，以抽象声波勾勒阿卡贝拉的活力与层次，舞台背景墙延伸同一视觉语言，强化现场沉浸感。</p>
+        </div>
+        <div class="article-row-arrow">→</div>
+      </div>
+
+      <div class="article-row delay-2" onclick="openModal('modal-2')">
+        <div class="article-row-img"><img src="project_images/萄你喜欢.jpg" alt="萄你喜欢"></div>
+        <div class="article-row-info">
+          <div class="ar-tag">品牌设计 · 2024</div>
+          <h3>萄你喜欢</h3>
+          <p>金燕西洋牛油糕葡式食品公司品牌升级全案。针对老字号品牌力薄弱等挑战，以"萄你喜欢"为品牌口号，完成色彩体系、包装、周边及小程序设计。</p>
+        </div>
+        <div class="article-row-arrow">→</div>
+      </div>
+
+      <div class="article-row delay-3" onclick="openModal('modal-3')">
+        <div class="article-row-img"><img src="project_images/榄菊趣玩.jpg" alt="榄菊趣玩"></div>
+        <div class="article-row-info">
+          <div class="ar-tag">品牌活动 · 2024</div>
+          <h3>榄菊趣玩 · 驱蚊行动</h3>
+          <p>以"夏日露营 榄菊在行"为主题，设计核心IP形象"菊小象"，完成三视图、3D场景、文创周边与宣传海报等系列设计，传递健康舒适的夏日生活理念。</p>
+        </div>
+        <div class="article-row-arrow">→</div>
+      </div>
+
+      <div class="article-row delay-4" onclick="openModal('modal-6')">
+        <div class="article-row-img"><img src="project_images/寻味增城.jpg" alt="寻味增城"></div>
+        <div class="article-row-info">
+          <div class="ar-tag">游戏设计 · 2023</div>
+          <h3>寻味增城</h3>
+          <p>横版闯关游戏设计。场景采用增城本地特色建筑风格，角色设计灵感来源于《山海经》中的天吴，带领玩家踏上一趟从非遗美食到风土人情的寻味旅程。</p>
+        </div>
+        <div class="article-row-arrow">→</div>
+      </div>
+
+      <div class="article-row delay-5" onclick="openModal('modal-13')">
+        <div class="article-row-img"><img src="project_images/工具物馆.jpg" alt="工具物馆"></div>
+        <div class="article-row-info">
+          <div class="ar-tag">书籍设计 · 2023-2025</div>
+          <h3>工具物馆 · 概念书</h3>
+          <p>一本囊括手作书工艺和工具介绍的工具书，既是过程也是结果。有别于普通工具书，制作书所需的工具就附在书上，既是内容也是装饰。</p>
+        </div>
+        <div class="article-row-arrow">→</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== WORKS PAGE ==================== -->
+  <section class="page" id="page-works">
+    <div class="works-hero">
+      <div class="works-hero-bg"></div>
+      <div>
+        <div class="hero-label">我的作品</div>
+        <h1 class="hero-title" style="font-size: clamp(42px, 6vw, 80px);">作品集</h1>
+      </div>
+    </div>
+
+    <div class="works-categories">
+      <button class="cat-btn active" onclick="filterWorks('all', this)">全部</button>
+      <button class="cat-btn" onclick="filterWorks('brand', this)">品牌设计</button>
+      <button class="cat-btn" onclick="filterWorks('event', this)">活动设计</button>
+      <button class="cat-btn" onclick="filterWorks('game', this)">游戏设计</button>
+      <button class="cat-btn" onclick="filterWorks('research', this)">研究设计</button>
+      <button class="cat-btn" onclick="filterWorks('other', this)">其他作品</button>
+    </div>
+
+    <div class="works-grid" id="worksGrid">
+      <div class="work-card delay-1" data-category="event" onclick="openModal('modal-1')">
+        <div class="wc-image"><img src="project_images/节目单.JPG" alt="阿卡贝拉"></div>
+        <div class="wc-body">
+          <div class="wc-tag">活动设计</div>
+          <h3>阿卡贝拉之声</h3>
+          <p>音乐会活动视觉设计方案。主视觉延续橙渐变旋律，以抽象声波勾勒阿卡贝拉的活力与层次。</p>
+          <div class="work-tags"><span class="work-tag">视觉设计</span><span class="work-tag">海报</span><span class="work-tag">2024</span></div>
+        </div>
+      </div>
+
+      <div class="work-card delay-2" data-category="brand" onclick="openModal('modal-2')">
+        <div class="wc-image"><img src="project_images/萄你喜欢.jpg" alt="萄你喜欢"></div>
+        <div class="wc-body">
+          <div class="wc-tag">品牌设计</div>
+          <h3>萄你喜欢</h3>
+          <p>金燕西洋牛油糕葡式食品公司品牌升级。涵盖品牌色彩体系、字体设计、包装设计与应用等全案内容。</p>
+          <div class="work-tags"><span class="work-tag">品牌升级</span><span class="work-tag">包装设计</span><span class="work-tag">2024</span></div>
+        </div>
+      </div>
+
+      <div class="work-card delay-3" data-category="brand" onclick="openModal('modal-3')">
+        <div class="wc-image"><img src="project_images/榄菊趣玩.jpg" alt="榄菊趣玩"></div>
+        <div class="wc-body">
+          <div class="wc-tag">品牌设计</div>
+          <h3>榄菊趣玩 · 驱蚊行动</h3>
+          <p>广东本土品牌榄菊的品牌活动设计。设计IP形象"菊小象"，完成文创周边、宣传海报等系列设计。</p>
+          <div class="work-tags"><span class="work-tag">IP设计</span><span class="work-tag">活动设计</span><span class="work-tag">2024</span></div>
+        </div>
+      </div>
+
+      <div class="work-card delay-4" data-category="brand" onclick="openModal('modal-4')">
+        <div class="wc-image"><img src="project_images/赛博朋克首页.png" alt="网页设计"></div>
+        <div class="wc-body">
+          <div class="wc-tag">网页设计</div>
+          <h3>网页与宣传设计</h3>
+          <p>响应式网页设计项目，包含首页设计、人物展示、图文延展等模块，完成手机端页面适配与周边物料设计。</p>
+          <div class="work-tags"><span class="work-tag">网页设计</span><span class="work-tag">UI/UX</span><span class="work-tag">2025</span></div>
+        </div>
+      </div>
+
+      <div class="work-card delay-5" data-category="brand" onclick="openModal('modal-5')">
+        <div class="wc-image"><img src="project_images/音乐品牌首图.jpg" alt="万有音力"></div>
+        <div class="wc-body">
+          <div class="wc-tag">品牌设计</div>
+          <h3>万有音力 SOUNOWER</h3>
+          <p>新式音乐售卖传播平台品牌设计。"SOUNOWER"取自"sound"+"power"，象征音乐对人无穷无尽的吸引力。</p>
+          <div class="work-tags"><span class="work-tag">品牌设计</span><span class="work-tag">2022</span></div>
+        </div>
+      </div>
+
+      <div class="work-card delay-6" data-category="game" onclick="openModal('modal-6')">
+        <div class="wc-image"><img src="project_images/寻味增城.jpg" alt="寻味增城"></div>
+        <div class="wc-body">
+          <div class="wc-tag">游戏设计</div>
+          <h3>寻味增城</h3>
+          <p>横版闯关游戏设计。场景采用增城本地特色建筑风格，角色设计灵感来源于《山海经》中的天吴。</p>
+          <div class="work-tags"><span class="work-tag">游戏设计</span><span class="work-tag">场景设计</span><span class="work-tag">2023</span></div>
+        </div>
+      </div>
+
+      <div class="work-card delay-1" data-category="research" onclick="openModal('modal-7')">
+        <div class="wc-image"><img src="project_images/球衣设计.jpg" alt="球衣设计"></div>
+        <div class="wc-body">
+          <div class="wc-tag">研究设计</div>
+          <h3>球衣调研与设计</h3>
+          <p>基于社会认同理论，探讨球衣设计在越秀山社区足球文化建构中的作用。配色以暗红色为主体。</p>
+          <div class="work-tags"><span class="work-tag">文化研究</span><span class="work-tag">球衣设计</span><span class="work-tag">2025</span></div>
+        </div>
+      </div>
+
+      <div class="work-card delay-2" data-category="other" onclick="openModal('modal-8')">
+        <div class="wc-image"><img src="project_images/IP形象.jpg" alt="IP形象"></div>
+        <div class="wc-body">
+          <div class="wc-tag">其他作品</div>
+          <h3>IP形象设计</h3>
+          <p>多个IP形象设计项目，涵盖角色概念设计、三视图、表情延展等，展现角色设计的多元风格。</p>
+          <div class="work-tags"><span class="work-tag">IP设计</span><span class="work-tag">角色设计</span></div>
+        </div>
+      </div>
+
+      <div class="work-card delay-3" data-category="other" onclick="openModal('modal-9')">
+        <div class="wc-image"><img src="project_images/3D建模.jpg" alt="3D建模"></div>
+        <div class="wc-body">
+          <div class="wc-tag">其他作品</div>
+          <h3>场景 · 产品动画 · 建模设计</h3>
+          <p>3D场景搭建、产品动画制作与建模设计项目，展示三维设计能力与动态视觉表现力。</p>
+          <div class="work-tags"><span class="work-tag">3D建模</span><span class="work-tag">动画</span></div>
+        </div>
+      </div>
+
+      <div class="work-card delay-4" data-category="other" onclick="openModal('modal-10')">
+        <div class="wc-image"><img src="project_images/适老化设计.png" alt="高德地图"></div>
+        <div class="wc-body">
+          <div class="wc-tag">其他作品</div>
+          <h3>高德地图 APP适老化设计</h3>
+          <p>针对老年用户群体的APP界面适老化改造设计，关注用户体验与无障碍设计原则。</p>
+          <div class="work-tags"><span class="work-tag">UI/UX</span><span class="work-tag">适老化</span></div>
+        </div>
+      </div>
+
+      <div class="work-card delay-5" data-category="other" onclick="openModal('modal-11')">
+        <div class="wc-image"><img src="project_images/敦煌_p147.png" alt="敦煌"></div>
+        <div class="wc-body">
+          <div class="wc-tag">其他作品</div>
+          <h3>敦煌元素 · 平面设计</h3>
+          <p>以敦煌文化元素为灵感的平面设计作品，将传统艺术美学融入现代设计语言。</p>
+          <div class="work-tags"><span class="work-tag">平面设计</span><span class="work-tag">传统文化</span></div>
+        </div>
+      </div>
+
+      <div class="work-card delay-6" data-category="other" onclick="openModal('modal-12')">
+        <div class="wc-image"><img src="project_images/插画.jpg" alt="插画"></div>
+        <div class="wc-body">
+          <div class="wc-tag">其他作品</div>
+          <h3>插画作品</h3>
+          <p>系列插画创作，展现个人绘画风格与艺术表达能力，涵盖多种主题与表现手法。</p>
+          <div class="work-tags"><span class="work-tag">插画</span><span class="work-tag">手绘</span></div>
+        </div>
+      </div>
+
+      <div class="work-card delay-1" data-category="other" onclick="openModal('modal-13')">
+        <div class="wc-image"><img src="project_images/工具物馆.jpg" alt="工具物馆"></div>
+        <div class="wc-body">
+          <div class="wc-tag">其他作品</div>
+          <h3>工具物馆 · 概念书</h3>
+          <p>一本囊括手作书工艺和工具介绍的工具书，既是过程也是结果，制作书所需的工具就附在书上。</p>
+          <div class="work-tags"><span class="work-tag">书籍设计</span><span class="work-tag">手作</span></div>
+        </div>
+      </div>
+
+      <div class="work-card delay-2" data-category="other" onclick="openModal('modal-14')">
+        <div class="wc-image"><img src="project_images/国画合集.png" alt="国画"></div>
+        <div class="wc-body">
+          <div class="wc-tag">其他作品</div>
+          <h3>国画作品</h3>
+          <p>传统国画创作，展现对中国传统绘画艺术的理解与实践，笔墨之间传达东方美学意境。</p>
+          <div class="work-tags"><span class="work-tag">国画</span><span class="work-tag">传统艺术</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h2>梁爽<br><span>Leon</span></h2>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>导航</h4>
+          <a href="#" onclick="switchTab('home'); return false;">首页</a>
+          <a href="#" onclick="switchTab('about'); return false;">关于我</a>
+          <a href="#" onclick="switchTab('articles'); return false;">我的文章</a>
+          <a href="#" onclick="switchTab('works'); return false;">我的作品</a>
+        </div>
+        <div class="footer-col">
+          <h4>联系</h4>
+          <a href="#">Instagram</a>
+          <a href="#">Behance</a>
+          <a href="mailto:841358813@qq.com">邮箱</a>
+        </div>
+      </div>
+      <div class="footer-copy">
+        ©2026 梁爽 Leon。设计源于热爱，作品讲述故事。
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== MODALS ===== -->
+  <button class="modal-close-btn" onclick="closeAllModals()" style="display:none;" id="globalCloseBtn">×</button>
+
+  <div id="modal-1" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-hero-img"><img src="project_images/节目单.JPG" alt="阿卡贝拉之声"></div>
+      <div class="modal-header-info">
+        <div class="mh-tag">活动设计 · 2024</div>
+        <h2>阿卡贝拉之声</h2>
+        <p>音乐会活动视觉设计方案。音乐作为人类文化的重要组成部分，承载着情感、思想和创造力。阿卡贝拉作为一种纯粹的人声合唱形式，不依赖任何乐器伴奏，以纯净的人声演绎出多样的音乐元素。</p>
+      </div>
+      <div class="modal-body">
+        <h4>主视觉与背景墙</h4>
+        <p>主视觉延续橙渐变旋律，以抽象声波勾勒阿卡贝拉的活力与层次。舞台背景墙延伸同一视觉语言，强化现场沉浸感，使音乐与视觉共振，提升整体艺术表现与品牌识别。</p>
+        <div class="modal-gallery">
+          <img src="project_images/阿卡贝拉_p7.jpg" alt="阿卡贝拉主视觉与背景墙" class="full-width">
+        </div>
+        <h4>节目单设计</h4>
+        <p>节目单的设计以跃动橙渐变呼应人声热情，节目单清晰呈现乐团的特色及演出流程。设计融合主视觉海报与相关信息，兼具艺术美与实用功能，引导观众沉浸声线之旅。</p>
+        <div class="modal-gallery">
+          <img src="project_images/阿卡贝拉_p8.jpg" alt="阿卡贝拉节目单设计" class="full-width">
+        </div>
+        <h4>插画形象与周边</h4>
+        <p>设计专属插画形象，延展至各类周边产品，包括手提袋、徽章、海报等，形成完整的视觉体系，增强活动的品牌识别度与观众参与感。</p>
+        <div class="modal-gallery">
+          <img src="project_images/阿卡贝拉_p9.jpg" alt="阿卡贝拉插画形象与周边1" class="full-width">
+          <img src="project_images/阿卡贝拉_p10.jpg" alt="阿卡贝拉插画形象与周边2" class="full-width">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-2" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-hero-img"><img src="project_images/萄你喜欢.jpg" alt="萄你喜欢"></div>
+      <div class="modal-header-info">
+        <div class="mh-tag">品牌设计 · 2024</div>
+        <h2>萄你喜欢</h2>
+        <p>金燕西洋牛油糕葡式食品公司品牌升级项目。针对老字号品牌力薄弱、消费体验单一、销售渠道传统等挑战，提供完整的品牌策略与视觉解决方案。</p>
+      </div>
+      <div class="modal-body">
+        <h4>品牌策略</h4>
+        <p>通过深入调研，明确品牌定位与目标受众，制定品牌升级策略。以"萄你喜欢"为品牌口号，借助谐音朗朗上口，兼具趣味性与品类关联性，拉近与年轻消费群体的距离。</p>
+        <div class="modal-gallery">
+          <img src="project_images/萄你喜欢_p13.jpg" alt="萄你喜欢品牌概览" class="full-width">
+        </div>
+        <h4>设计策略与解决方案</h4>
+        <p>从品牌基因延续、视觉系统重构、触点体验升级三个维度出发，保留复古基调与客户识别度的标识设计，建立充满葡式风格的撞色体系，全面革新包装与周边物料。</p>
+        <div class="modal-gallery">
+          <img src="project_images/萄你喜欢_p15.jpg" alt="萄你喜欢设计策略" class="full-width">
+        </div>
+        <h4>品牌标识与色彩</h4>
+        <p>对原有Logo进行精细化优化和标准制图，色彩系统选用灵感来源于葡萄牙传统瓷砖（Azulejos）的紫粉、阳橙、森绿、米白四色体系。</p>
+        <div class="modal-gallery">
+          <img src="project_images/萄你喜欢_p16.jpg" alt="萄你喜欢标识与色彩" class="full-width">
+        </div>
+        <h4>字体与品牌口号</h4>
+        <p>品牌口号"葡式点心 萄你喜欢"借助谐音，朗朗上口，兼具趣味性与品类关联性。字体通过复古风格的老式印刷体选用，表现品牌的时代性。</p>
+        <div class="modal-gallery">
+          <img src="project_images/萄你喜欢_p17.jpg" alt="萄你喜欢字体与口号" class="full-width">
+        </div>
+        <h4>包装设计与应用</h4>
+        <p>设计包装纸、产品包装、葡砖特色徽章、手提纸袋、名片等周边物料，以及店内陈设方案，全面提升品牌形象与消费体验。</p>
+        <div class="modal-gallery">
+          <img src="project_images/萄你喜欢_p18.jpg" alt="萄你喜欢包装设计" class="full-width">
+          <img src="project_images/萄你喜欢_p19.jpg" alt="萄你喜欢产品包装" class="full-width">
+          <img src="project_images/萄你喜欢_p20.jpg" alt="萄你喜欢徽章" class="full-width">
+          <img src="project_images/萄你喜欢_p21.jpg" alt="萄你喜欢手提袋" class="full-width">
+          <img src="project_images/萄你喜欢_p22.jpg" alt="萄你喜欢店内陈设" class="full-width">
+        </div>
+        <h4>线上小程序</h4>
+        <p>完成小程序低保真原型图设计与高保真界面设计，拓展线上销售渠道，实现线上线下融合的品牌体验。</p>
+        <div class="modal-gallery">
+          <img src="project_images/萄你喜欢_p23.jpg" alt="萄你喜欢小程序原型" class="full-width">
+          <img src="project_images/萄你喜欢_p24.jpg" alt="萄喜欢小程序界面" class="full-width">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-3" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-hero-img"><img src="project_images/榄菊趣玩.jpg" alt="榄菊趣玩"></div>
+      <div class="modal-header-info">
+        <div class="mh-tag">品牌活动 · 2024</div>
+        <h2>榄菊趣玩 · 驱蚊行动</h2>
+        <p>广东本土品牌榄菊的品牌活动设计。通过对榄菊的营销方案进行活动的相关设计与包装，展开一场别开生面的"驱蚊行动"，为大家带来清新、舒适好玩的夏日生活体验。</p>
+      </div>
+      <div class="modal-body">
+        <h4>活动主题</h4>
+        <p>本次榄菊趣玩活动以"夏日露营 榄菊在行"为主题，通过创意传递有趣、健康、舒适的生活理念，为创造一个清新、宜居的夏日环境而努力。</p>
+        <div class="modal-gallery">
+          <img src="project_images/榄菊趣玩_p27.jpg" alt="榄菊趣玩活动概览" class="full-width">
+        </div>
+        <h4>活动主题色与字体</h4>
+        <p>以生机绿（#67DE50）、森林绿（#0F100D）、纯净白（#E8E8E8）为主色调，搭配活动专属字体，营造清新自然的夏日露营氛围。</p>
+        <div class="modal-gallery">
+          <img src="project_images/榄菊趣玩_p28.jpg" alt="榄菊趣玩主题色" class="full-width">
+          <img src="project_images/榄菊趣玩_p29.jpg" alt="榄菊趣玩字体" class="full-width">
+        </div>
+        <h4>IP形象设计</h4>
+        <p>设计核心IP形象"菊小象"，完成三视图设计，构建完整的品牌视觉体系。菊小象是一只热爱户外活动的大象，夏天爱喷水解暑，梦想是守护每个家庭不受蚊子侵扰。</p>
+        <div class="modal-gallery">
+          <img src="project_images/榄菊趣玩_p31.jpg" alt="榄菊趣玩IP形象" class="full-width">
+        </div>
+        <h4>IP延展与3D场景</h4>
+        <p>IP形象延展至拍照框、表情包等多种形态，并完成3D场景展示，丰富品牌视觉表达。</p>
+        <div class="modal-gallery">
+          <img src="project_images/榄菊趣玩_p32.jpg" alt="榄菊趣玩IP延展" class="full-width">
+          <img src="project_images/榄菊趣玩_p33.jpg" alt="榄菊趣玩3D场景" class="full-width">
+        </div>
+        <h4>文创周边与宣传海报</h4>
+        <p>完成文创周边设计（门票、水杯、口罩、手机壳、帆布袋等）、宣传海报设计等系列物料，传递有趣、健康、舒适的生活理念。</p>
+        <div class="modal-gallery">
+          <img src="project_images/榄菊趣玩_p34.jpg" alt="榄菊趣玩文创周边" class="full-width">
+          <img src="project_images/榄菊趣玩_p35.jpg" alt="榄菊趣玩周边产品" class="full-width">
+          <img src="project_images/榄菊海报.jpg" alt="榄菊趣玩宣传海报" class="full-width">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-4" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-hero-img"><img src="project_images/赛博朋克首页.png" alt="网页设计"></div>
+      <div class="modal-header-info">
+        <div class="mh-tag">网页设计 · 2025</div>
+        <h2>网页与宣传设计</h2>
+        <p>响应式网页设计项目，包含首页设计、人物展示、图文延展、周边设计展示、视频观看页面等模块。同时完成手机端页面适配与周边物料设计。</p>
+      </div>
+      <div class="modal-body">
+        <h4>首页</h4>
+        <p>以赛博朋克风格为基调，黄黑撞色搭配动漫角色视觉，打造沉浸式的"边缘行者"世界入口。</p>
+        <div class="modal-gallery">
+          <img src="project_images/赛博朋克_p37.jpg" alt="赛博朋克首页" class="full-width">
+        </div>
+        <h4>人物展示</h4>
+        <p>展示动画中的核心角色，包括大卫·马丁内斯、露西、瑞贝卡等，配合角色立绘与文字介绍。</p>
+        <div class="modal-gallery">
+          <img src="project_images/赛博朋克_p38.jpg" alt="赛博朋克人物展示" class="full-width">
+        </div>
+        <h4>图文延展</h4>
+        <p>原画集展示模块，呈现《赛博朋克 边缘行者》画集内容，包含角色原画与设定资料。</p>
+        <div class="modal-gallery">
+          <img src="project_images/赛博朋克_p39.jpg" alt="赛博朋克图文延展" class="full-width">
+        </div>
+        <h4>周边设计</h4>
+        <p>周边贩售模块，展示角色立牌、人物徽章、场景立牌等各式周边产品。</p>
+        <div class="modal-gallery">
+          <img src="project_images/赛博朋克_p40.jpg" alt="赛博朋克周边设计" class="full-width">
+        </div>
+        <h4>视频观看</h4>
+        <p>在线观看模块，支持分集播放动画内容，底部展示合作品牌标识。</p>
+        <div class="modal-gallery">
+          <img src="project_images/赛博朋克_p41.jpg" alt="赛博朋克视频观看" class="full-width">
+        </div>
+        <h4>手机端页面与周边物料</h4>
+        <p>完成手机端页面适配设计，确保在不同设备上均有良好的浏览体验，同时展示配套周边物料。</p>
+        <div class="modal-gallery">
+          <img src="project_images/赛博朋克_p42.jpg" alt="赛博朋克手机端页面" class="full-width">
+          <img src="project_images/赛博朋克_p43.jpg" alt="赛博朋克手机端详情" class="full-width">
+        </div>
+        <h4>页面总览</h4>
+        <p>手机浏览页与PC浏览页的完整页面总览，展示多端适配效果。</p>
+        <div class="modal-gallery">
+          <img src="project_images/赛博朋克_p44.jpg" alt="赛博朋克页面总览" class="full-width">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-5" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-hero-img"><img src="project_images/音乐品牌首图.jpg" alt="万有音力"></div>
+      <div class="modal-header-info">
+        <div class="mh-tag">品牌设计 · 2022</div>
+        <h2>万有音力 SOUNOWER</h2>
+        <p>新式音乐售卖传播平台品牌设计。此作品是探寻到目前在我们身边音乐周边产品的缺乏传播路径与缺乏产品本身的现状，从而打造的一个新式的音乐售卖传播平台。</p>
+      </div>
+      <div class="modal-body">
+        <h4>品牌理念</h4>
+        <p>"SOUNOWER"取自单词"sound"+"power"的结合，象征着音乐这一独特的艺术形式对人一代又一代的人们始终拥有者无穷的吸引力，如同宇宙中的万有引力一样永恒不变。品牌将通过音乐售货机的形式，如同一台穿梭在时空当中的时光机，里面囊括了不同年代的精彩音乐，从CD到黑胶唱片再到流媒体，一应俱全。</p>
+        <div class="modal-gallery">
+          <img src="project_images/万有音力_p46.jpg" alt="万有音力品牌方案" class="full-width">
+        </div>
+        <h4>SWOT分析与品牌定位</h4>
+        <p>通过SWOT分析明确品牌优势、劣势、机会与威胁，确定品牌定位为音乐销售平台与音乐周边输出，目标受众为18-27岁热爱音乐的年轻人。</p>
+        <div class="modal-gallery">
+          <img src="project_images/万有音力_p47.jpg" alt="万有音力SWOT分析" class="full-width">
+        </div>
+        <h4>标识设计与品牌色彩</h4>
+        <p>标志设计结合音符和声波的象征图形，通过高辨识度的橙色和黑色进行色彩搭配。品牌口号"Music at all 音乐不止音乐"，字体选用带有锐角的设计与橙色元素呼应。</p>
+        <div class="modal-gallery">
+          <img src="project_images/万有音力_p48.jpg" alt="万有音力标识设计" class="full-width">
+        </div>
+        <h4>项目成果展示</h4>
+        <p>品牌视觉延展至海报系列、户外广告、巴士车身、信封信纸、CD包装及音乐售货机等多种媒介，形成完整的品牌视觉体系。</p>
+        <div class="modal-gallery">
+          <img src="project_images/万有音力_p49.jpg" alt="万有音力项目成果1" class="full-width">
+          <img src="project_images/万有音力_p50.jpg" alt="万有音力海报系列" class="full-width">
+          <img src="project_images/万有音力_p51.jpg" alt="万有音力品牌应用" class="full-width">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-6" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-hero-img"><img src="project_images/寻味增城.jpg" alt="寻味增城"></div>
+      <div class="modal-header-info">
+        <div class="mh-tag">游戏设计 · 2023</div>
+        <h2>寻味增城</h2>
+        <p>横版闯关游戏设计。游戏采用横板闯关类型的游玩方式，沉浸式的带领玩家以增城本地的各个著名景点作为关卡背景，进行一趟从非遗美食走向增城本地的风土人情的寻味旅程。</p>
+      </div>
+      <div class="modal-body">
+        <h4>游戏设定</h4>
+        <p>游戏采用横版闯关类型的游玩方式，沉浸式的带领玩家以增城本地的各个著名景点作为关卡背景，进行一趟从非遗美食走向增城本地的风土人情的寻味旅程。页面展示了完整的游戏大纲、场景设计原型与角色设定。</p>
+        <div class="modal-gallery">
+          <img src="project_images/寻味增城_p54.jpg" alt="寻味增城游戏设定" class="full-width">
+        </div>
+        <h4>角色设计</h4>
+        <p>游戏主IP角色形象的设计灵感来源于《山海经》中的天吴。角色设定为人面虎身、八首八尾，性格酷爱美食、热爱冒险，是狩猎神。展示了角色的奔跑形态、受伤状态等动画帧，以及寻味之旅的游戏地图与关卡路线。</p>
+        <div class="modal-gallery">
+          <img src="project_images/寻味增城_p53.jpg" alt="寻味增城角色设计" class="full-width">
+        </div>
+        <h4>场景设计</h4>
+        <p>游戏中的场景将采用增城本地特色建筑风格的建筑作为原型，力图将增城本土的风光风貌进行艺术化处理后进行展示，让玩家们在游玩这款游戏的时候更具有沉浸感。从瓜岭古村到增城米酒商行，每个场景都经过精心还原。</p>
+        <div class="modal-gallery">
+          <img src="project_images/寻味增城_p55.jpg" alt="寻味增城场景设计一" class="full-width">
+          <img src="project_images/寻味增城_p56.jpg" alt="寻味增城场景设计二" class="full-width">
+        </div>
+        <h4>游戏关卡</h4>
+        <p>游戏分为五个关卡风格，囊括了从增城户外的自然景色到本土独特的传统古建筑，再到现代都市与城镇街道，将增城的城市特色浓缩进的游戏地图中。玩家将通过时间的顺序伴随着出色的配乐跟随着非遗美食的脚步逐一探索。</p>
+        <div class="modal-gallery">
+          <img src="project_images/寻味增城_p57.jpg" alt="寻味增城游戏关卡" class="full-width">
+        </div>
+        <h4>海报展示</h4>
+        <p>设计游戏宣传海报，展现游戏特色与增城文化，提升游戏的知名度与吸引力。海报融合像素风格场景与游戏IP角色，呈现独特的视觉风格。</p>
+        <div class="modal-gallery">
+          <img src="project_images/寻味增城_p58.jpg" alt="寻味增城海报展示" class="full-width">
+        </div>
+        <h4>周边展示</h4>
+        <p>设计游戏周边产品，包括手机壳、帆布袋、像素风徽章等，将游戏中的角色与场景元素融入日常生活用品，展现游戏特色与增城文化。</p>
+        <div class="modal-gallery">
+          <img src="project_images/寻味增城_p59.jpg" alt="寻味增城周边展示" class="full-width">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-7" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-hero-img"><img src="project_images/球衣设计.jpg" alt="球衣设计"></div>
+      <div class="modal-header-info">
+        <div class="mh-tag">研究设计 · 2025</div>
+        <h2>球衣调研与设计</h2>
+        <p>基于社会认同理论，探讨球衣设计在越秀山社区足球文化建构中的作用。研究以社会认同理论与球衣设计的发展演变的设计类型为框架，基于球衣设计的视角，探讨其在越秀山社区足球文化建构中的作用与潜力。</p>
+      </div>
+      <div class="modal-body">
+        <h4>研究框架</h4>
+        <p>研究以社会认同理论与球衣设计的发展演变的设计类型为框架，基于球衣设计的视角，探讨其在越秀山社区足球文化建构中的作用与潜力。透过文献分析、问卷调查、田野调查、视觉分析与设计实验等方法展开研究。</p>
+        <div class="modal-gallery">
+          <img src="project_images/球衣设计_p61.jpg" alt="球衣设计研究框架" class="full-width">
+        </div>
+        <h4>配色与选用</h4>
+        <p>选用以暗红色（#932D1D）为主体配色，辅以降低饱和度的乳白色（#E7DCCC）与黑色（#000000）作为点缀色。调研发现约60%的人群认为广州足球的代表色是红色。</p>
+        <div class="modal-gallery">
+          <img src="project_images/球衣设计_p62.jpg" alt="球衣设计配色" class="full-width">
+        </div>
+        <h4>徽章与标识设计</h4>
+        <p>徽章设计融合五羊雕像、"GZ"字样、圣心大教堂彩色玻璃色块结构与体育场俯视外形特征。广州足球徽章标志融入起始年份"1954"与越秀山体育场的牌坊样式。</p>
+        <div class="modal-gallery">
+          <img src="project_images/球衣设计_p63.jpg" alt="球衣设计徽章" class="full-width">
+        </div>
+        <h4>字体设计</h4>
+        <p>球衣字体设计灵感来源于广州红专厂中的复古工业风格，采用断点设计的无衬线繁体字体，呈现工业墙绘的印刷风格与复古感。</p>
+        <div class="modal-gallery">
+          <img src="project_images/球衣设计_p64.jpg" alt="球衣设计字体" class="full-width">
+        </div>
+        <h4>球衣设计与周边</h4>
+        <p>通过设计实践的尝试将城市文化元素与传统进行了融合与创新，设计出一系列的广州足球文化的标识元素与相关球衣设计和周边设计，通过这种设计驱动的方式，为社区健康推广与体育文化建设提供新思路与新方法。</p>
+        <div class="modal-gallery">
+          <img src="project_images/球衣设计_p65.jpg" alt="球衣设计成品" class="full-width">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-8" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-hero-img"><img src="project_images/IP形象.jpg" alt="IP形象"></div>
+      <div class="modal-header-info">
+        <div class="mh-tag">其他作品 · 2023-2025</div>
+        <h2>IP形象设计</h2>
+        <p>多个IP形象设计项目，涵盖角色概念设计、三视图、表情延展等，展现角色设计的多元风格与创意表达。</p>
+      </div>
+      <div class="modal-body">
+        <h4>设计理念</h4>
+        <p>IP形象设计注重角色的个性表达与情感连接，通过独特的造型语言与色彩搭配，创造具有辨识度与亲和力的角色形象。</p>
+        <div class="modal-gallery">
+          <img src="project_images/IP形象_full.jpg" alt="IP形象完整展示" class="full-width">
+        </div>
+        <h4>设计内容</h4>
+        <p>包含角色概念设计、三视图绘制、表情延展设计、动作姿态设计等，为角色的多维度应用提供完整的视觉基础。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-9" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-hero-img"><img src="project_images/3D建模.jpg" alt="3D建模"></div>
+      <div class="modal-header-info">
+        <div class="mh-tag">其他作品</div>
+        <h2>场景 · 产品动画 · 建模设计</h2>
+        <p>3D场景搭建、产品动画制作与建模设计项目，展示三维设计能力与动态视觉表现力。</p>
+      </div>
+      <div class="modal-body">
+        <h4>场景设计</h4>
+        <p>运用Blender等三维软件进行场景搭建，注重光影效果与材质表现，创造具有沉浸感的三维空间。</p>
+        <div class="modal-gallery">
+          <img src="project_images/3D建模_full.jpg" alt="3D建模完整展示" class="full-width">
+        </div>
+        <h4>产品动画</h4>
+        <p>制作产品动画展示，通过动态视觉呈现产品特点与使用场景，提升产品的视觉吸引力与传播效果。</p>
+        <h4>建模设计</h4>
+        <p>完成各类三维模型的创建与优化，包括角色建模、场景建模、产品建模等，展现扎实的三维设计功底。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-10" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-hero-img"><img src="project_images/适老化设计.png" alt="高德地图"></div>
+      <div class="modal-header-info">
+        <div class="mh-tag">其他作品</div>
+        <h2>高德地图 APP适老化设计</h2>
+        <p>针对老年用户群体的APP界面适老化改造设计，关注用户体验与无障碍设计原则，让科技产品更好地服务不同年龄层用户。</p>
+      </div>
+      <div class="modal-body">
+        <h4>设计目标</h4>
+        <p>通过适老化设计，降低老年用户的使用门槛，提升操作的便捷性与舒适度，让科技真正服务于人。</p>
+        <div class="modal-gallery">
+          <img src="project_images/适老化设计.png" alt="高德地图适老化设计" class="full-width">
+        </div>
+        <h4>设计原则</h4>
+        <p>遵循无障碍设计原则，优化字体大小、对比度、交互方式等，确保老年用户能够轻松理解与操作。</p>
+        <h4>设计成果</h4>
+        <p>完成APP界面的适老化改造方案，包括界面布局优化、功能简化、操作流程优化等，提升老年用户的使用体验。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-11" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-hero-img"><img src="project_images/敦煌_p147.png" alt="敦煌"></div>
+      <div class="modal-header-info">
+        <div class="mh-tag">其他作品</div>
+        <h2>敦煌元素 · 平面设计</h2>
+        <p>以敦煌文化元素为灵感的平面设计作品，将传统艺术美学融入现代设计语言，探索传统文化的当代表达。</p>
+      </div>
+      <div class="modal-body">
+        <h4>主视觉设计</h4>
+        <p>以敦煌飞天人物为核心视觉元素，采用像素艺术风格重新演绎传统敦煌壁画形象。设计四款不同场景背景——红色波点、沙漠落日、紫色夜景与蓝天绿地，展现敦煌文化的多元意境。</p>
+        <div class="modal-gallery">
+          <img src="project_images/敦煌_p147.png" alt="敦煌主视觉-红色" class="full-width">
+          <img src="project_images/敦煌_p148.png" alt="敦煌主视觉-沙漠" class="full-width">
+          <img src="project_images/敦煌_p149.png" alt="敦煌主视觉-夜景" class="full-width">
+          <img src="project_images/敦煌_p150.png" alt="敦煌主视觉-蓝天" class="full-width">
+        </div>
+        <h4>产品包装设计</h4>
+        <p>将敦煌飞天像素形象应用于易拉罐包装设计，通过3D渲染展示产品在不同场景中的视觉效果。设计涵盖拱门展台、礼盒套装、折扇背景与紫色空间等多种展示方式，呈现传统与现代融合的产品美学。</p>
+        <div class="modal-gallery">
+          <img src="project_images/敦煌_p151.jpeg" alt="敦煌包装-拱门展台" class="full-width">
+          <img src="project_images/敦煌_p152.jpeg" alt="敦煌包装-礼盒套装" class="full-width">
+          <img src="project_images/敦煌_p153.jpeg" alt="敦煌包装-折扇背景" class="full-width">
+          <img src="project_images/敦煌_p154.jpeg" alt="敦煌包装-紫色空间" class="full-width">
+        </div>
+        <h4>系列延展</h4>
+        <p>三款配色方案分别以绿色、橙色、紫色为主调，搭配"DUN HUANG"像素字体背景，形成完整的品牌视觉体系，展现敦煌元素的当代表达。</p>
+        <div class="modal-gallery">
+          <img src="project_images/敦煌_p155.jpeg" alt="敦煌系列-绿色" class="full-width">
+          <img src="project_images/敦煌_p156.jpeg" alt="敦煌系列-橙色" class="full-width">
+          <img src="project_images/敦煌_p157.jpeg" alt="敦煌系列-紫色" class="full-width">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-12" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-hero-img"><img src="project_images/插画.jpg" alt="插画"></div>
+      <div class="modal-header-info">
+        <div class="mh-tag">其他作品</div>
+        <h2>插画作品</h2>
+        <p>系列插画创作，展现个人绘画风格与艺术表达能力，涵盖多种主题与表现手法。</p>
+      </div>
+      <div class="modal-body">
+        <h4>创作理念</h4>
+        <p>插画是视觉叙事的重要方式，通过独特的绘画语言传达情感与故事，展现个人对世界的观察与理解。</p>
+        <div class="modal-gallery">
+          <img src="project_images/插画_full.jpg" alt="插画完整展示" class="full-width">
+        </div>
+        <h4>作品特点</h4>
+        <p>作品涵盖多种风格与主题，从写实到抽象，从人物到场景，展现多元化的艺术表达能力与创作潜力。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-13" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-hero-img"><img src="project_images/工具物馆.jpg" alt="工具物馆"></div>
+      <div class="modal-header-info">
+        <div class="mh-tag">其他作品 · 2023-2025</div>
+        <h2>工具物馆 · 概念书</h2>
+        <p>一本囊括手作书工艺和工具介绍的工具书，既是过程也是结果。有别于普通工具书，这本书同时还是传统制书的工具包，制作书所需的工具就附在书上，既是内容也是装饰。</p>
+      </div>
+      <div class="modal-body">
+        <h4>创作背景</h4>
+        <p>在生活中是否会时常有一个场景，满满一柜子的工具，在我们真正需要使用的时候却不知道如何使用？又或许在书店买的工具书，却没有一件趁手的工具？而当人们提出一个问题，一本书，究竟要如何制作才能被人称之为书呢？《工具物馆》会为你们解答。</p>
+        <div class="modal-gallery">
+          <img src="project_images/工具物馆_full.jpg" alt="工具物馆完整展示" class="full-width">
+        </div>
+        <h4>设计理念</h4>
+        <p>这是一本囊括了制作者我在制作手作书的时候对于工艺和工具介绍的了解和归纳而制作成的工具书，它既是过程，也是结果。有别于平常工具书，这本书同时还是一个传统制书的工具包。</p>
+        <h4>手作书的价值</h4>
+        <p>在电子与机器制作成为主流的今天，手作书的独特韵味依旧令人着迷。通过亲手制作，感受纸张的质感、工具的触感，体验创作的乐趣与成就感。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-14" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-hero-img"><img src="project_images/国画合集.png" alt="国画"></div>
+      <div class="modal-header-info">
+        <div class="mh-tag">其他作品</div>
+        <h2>国画作品</h2>
+        <p>传统国画创作，展现对中国传统绘画艺术的理解与实践，笔墨之间传达东方美学意境。</p>
+      </div>
+      <div class="modal-body">
+        <h4>作品合集</h4>
+        <p>系列国画创作，涵盖花鸟、人物、山水等多种题材，以传统笔墨技法展现东方美学意境，在传承中融入个人风格与当代表达。</p>
+        <div class="modal-gallery">
+          <img src="project_images/国画_p164.png" alt="国画作品合集" class="full-width">
+        </div>
+        <h4>水乡</h4>
+        <p>以水墨写意手法描绘江南水乡风貌，青瓦白墙、乌篷小舟，墨色浓淡之间勾勒出水乡的宁静与诗意。</p>
+        <div class="modal-gallery">
+          <img src="project_images/国画_p165.jpeg" alt="国画·水乡" class="full-width">
+        </div>
+        <h4>报春</h4>
+        <p>红梅傲雪绽放，翠鸟振翅飞来，以工笔与写意相结合的手法，表现春日生机盎然的自然景象。</p>
+        <div class="modal-gallery">
+          <img src="project_images/国画_p166.jpeg" alt="国画·报春" class="full-width">
+        </div>
+        <h4>喜上眉梢</h4>
+        <p>以梅花与喜鹊为主题，取"喜上眉梢"之吉祥寓意，笔墨苍劲有力，花枝疏密有致，展现传统花鸟画的韵味。</p>
+        <div class="modal-gallery">
+          <img src="project_images/国画_p167.jpeg" alt="国画·喜上眉梢" class="full-width">
+          <img src="project_images/国画_p168.jpeg" alt="国画·喜上梅梢" class="full-width">
+        </div>
+        <h4>大吉</h4>
+        <p>以雄鸡为主题，取"大吉大利"之美好寓意。笔墨酣畅，雄鸡昂首挺立，神态威武，展现传统写意花鸟的笔墨功力。</p>
+        <div class="modal-gallery">
+          <img src="project_images/国画_p169.jpeg" alt="国画·大吉" class="full-width">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== PAGE TAB SWITCHING =====
+    function switchTab(tabName) {
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.classList.remove('active');
+        if (tab.dataset.tab === tabName) tab.classList.add('active');
+      });
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      const targetPage = document.getElementById('page-' + tabName);
+      targetPage.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Reset and re-trigger animations after page switch
+      resetAnimations();
+      setTimeout(() => {
+        observeAnimations();
+        triggerVisibleAnimations();
+      }, 150);
+    }
+
+    // ===== WORK FILTER =====
+    function filterWorks(category, btn) {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.work-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'block';
+          // Re-observe for animation
+          setTimeout(() => card.classList.add('visible'), 50);
+        } else {
+          card.style.display = 'none';
+          card.classList.remove('visible');
+        }
+      });
+    }
+
+    // ===== MODAL =====
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.add('active');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('globalCloseBtn').style.display = 'flex';
+    }
+
+    function closeModal(event) {
+      if (event.target.classList.contains('modal-overlay') || event.target.classList.contains('modal-close-btn')) {
+        const modal = event.target.closest('.modal-overlay') || event.target;
+        if (modal.classList.contains('modal-overlay')) {
+          modal.classList.remove('active');
+        }
+        document.body.style.overflow = '';
+        document.getElementById('globalCloseBtn').style.display = 'none';
+      }
+    }
+
+    function closeAllModals() {
+      document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+      document.body.style.overflow = '';
+      document.getElementById('globalCloseBtn').style.display = 'none';
+    }
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') closeAllModals();
+    });
+
+    // ===== SCROLL ANIMATIONS WITH INTERSECTION OBSERVER =====
+    let scrollObserver;
+
+    function resetAnimations() {
+      const animElements = document.querySelectorAll(
+        '.anim-up, .anim-down, .anim-left, .anim-right, .anim-scale, .anim-blur, .anim, ' +
+        '.section-label, .section-title, .divider, .timeline-item, .work-card, ' +
+        '.featured-item, .article-row, .skill-tag, .img-reveal'
+      );
+      animElements.forEach(el => el.classList.remove('visible'));
+    }
+
+    function triggerVisibleAnimations() {
+      const animElements = document.querySelectorAll(
+        '.anim-up, .anim-down, .anim-left, .anim-right, .anim-scale, .anim-blur, .anim, ' +
+        '.section-label, .section-title, .divider, .timeline-item, .work-card, ' +
+        '.featured-item, .article-row, .skill-tag, .img-reveal'
+      );
+      animElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.88) {
+          el.classList.add('visible');
+        }
+      });
+    }
+
+    function observeAnimations() {
+      if (scrollObserver) scrollObserver.disconnect();
+
+      scrollObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -50px 0px'
+      });
+
+      const animElements = document.querySelectorAll(
+        '.anim-up, .anim-down, .anim-left, .anim-right, .anim-scale, .anim-blur, .anim, ' +
+        '.section-label, .section-title, .divider, .timeline-item, .work-card, ' +
+        '.featured-item, .article-row, .skill-tag, .img-reveal'
+      );
+      animElements.forEach(el => scrollObserver.observe(el));
+    }
+
+    // ===== PARALLAX SCROLLING =====
+    let ticking = false;
+    function updateParallax() {
+      const scrollY = window.scrollY;
+      const activePage = document.querySelector('.page.active');
+      if (!activePage) return;
+
+      // Parallax for hero images
+      const heroImages = activePage.querySelectorAll('.hero-image, .about-hero-bg, .articles-hero-bg, .works-hero-bg');
+      heroImages.forEach(img => {
+        const speed = 0.15;
+        const rect = img.parentElement.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < window.innerHeight) {
+          img.style.transform = `translateY(${scrollY * speed}px)`;
+        }
+      });
+
+      // Parallax for featured images
+      const featuredImgs = activePage.querySelectorAll('.featured-item img, .strip-card-img img');
+      featuredImgs.forEach(img => {
+        const rect = img.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < window.innerHeight) {
+          const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+          const move = (progress - 0.5) * 20;
+          img.style.transform = `translateY(${move}px) scale(1.05)`;
+        }
+      });
+
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(updateParallax);
+        ticking = true;
+      }
+    });
+
+    // ===== COUNTER ANIMATION =====
+    let counterAnimated = false;
+    function animateCounters() {
+      if (counterAnimated) return;
+      const statNumbers = document.querySelectorAll('.stat-number .red');
+      if (statNumbers.length === 0) return;
+
+      const firstStat = statNumbers[0];
+      const rect = firstStat.getBoundingClientRect();
+      if (rect.top > window.innerHeight * 0.9) return;
+
+      counterAnimated = true;
+      statNumbers.forEach(el => {
+        const target = parseInt(el.textContent);
+        if (isNaN(target)) return;
+        let current = 0;
+        const increment = target / 60;
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            el.textContent = target;
+            clearInterval(timer);
+          } else {
+            el.textContent = Math.floor(current);
+          }
+        }, 25);
+      });
+    }
+
+    window.addEventListener('scroll', animateCounters);
+
+    // ===== NAVBAR SCROLL EFFECT =====
+    let lastScroll = 0;
+    const nav = document.querySelector('.nav');
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.scrollY;
+      if (currentScroll > 100) {
+        nav.style.background = 'rgba(10,10,10,0.97)';
+        nav.style.borderBottom = '1px solid rgba(255,255,255,0.05)';
+      } else {
+        nav.style.background = 'linear-gradient(180deg, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0) 100%)';
+        nav.style.borderBottom = 'none';
+      }
+      lastScroll = currentScroll;
+    });
+
+    // ===== AUTO-SCROLLING STRIP =====
+    function initStripScroll() {
+      const strip = document.querySelector('.strip-scroll');
+      if (!strip) return;
+      const cards = strip.innerHTML;
+      // Wrap content in a strip-scroll-inner div for CSS animation
+      strip.innerHTML = '<div class="strip-scroll-inner">' + cards + cards + '</div>';
+    }
+
+    // ===== INIT =====
+    window.addEventListener('load', () => {
+      initStripScroll();
+      observeAnimations();
+      triggerVisibleAnimations();
+      animateCounters();
+    });
+  </script>
+</body>
+</html>
