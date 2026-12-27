@@ -17,7 +17,10 @@
   <meta property="og:image" content="project_images/个人图片2.JPG">
   <meta property="og:url" content="https://your-domain.com/">
   <meta name="twitter:card" content="summary_large_image">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="media/portrait.webp" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     img, video { max-width: 100%; height: auto; display: block; }
@@ -75,6 +78,26 @@
       -webkit-backdrop-filter: blur(12px);
     }
 
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2vw, 30px);
+      white-space: nowrap;
+    }
+    .nav-contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-contact:hover, .footer-email:hover, .footer-phone:hover { color: var(--red); }
+    .nav-contact svg, .footer-email svg { width: 1em; flex: none; }
     .nav-logo {
       font-weight: 900;
       font-size: 18px;
@@ -122,7 +145,9 @@
     .nav-tab.active { color: var(--white); }
     .nav-tab.active::after { width: 24px; }
 
-    .nav-right { width: 80px; }
+    @media (min-width: 769px) {
+      .nav-left, .nav-right { flex: 1; }
+    }
 
     /* ===== PAGE SECTIONS ===== */
     .page { display: none; }
@@ -165,7 +190,7 @@
       top: 0; right: 0;
       width: 60%;
       height: 100%;
-      background: url('project_images/个人图片2.JPG') center 20%/cover no-repeat;
+      background: url('media/portrait.webp') center 20%/cover no-repeat;
       opacity: 0.35;
       mask-image: linear-gradient(90deg, transparent 0%, black 50%);
       -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 50%);
@@ -232,6 +257,10 @@
     .hero-cta:hover { background: var(--red-dark); transform: translateY(-2px); }
     .hero-cta .arrow { font-size: 18px; transition: transform 0.3s; }
     .hero-cta:hover .arrow { transform: translateX(4px); }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; }
+    .hero-cta.secondary { background: transparent; color: var(--red); border: 1px solid var(--red); }
+    .hero-cta.secondary:hover { background: var(--red); color: var(--white); }
 
     .hero-stats {
       display: flex;
@@ -480,7 +509,7 @@
     .about-hero-bg {
       position: absolute;
       inset: 0;
-      background: url('project_images/个人图片2.JPG') center/cover no-repeat;
+      background: url('media/portrait.webp') center/cover no-repeat;
       opacity: 0.2;
     }
     .about-hero-bg::after {
@@ -619,7 +648,7 @@
     .articles-hero-bg {
       position: absolute;
       inset: 0;
-      background: url('project_images/越秀山体育场.png') center/cover no-repeat;
+      background: url('media/f6d09a867ea6.webp') center/cover no-repeat;
       opacity: 0.25;
     }
     .articles-hero-bg::after {
@@ -736,7 +765,7 @@
     .works-hero-bg {
       position: absolute;
       inset: 0;
-      background: url('project_images/寻味增城.jpg') center/cover no-repeat;
+      background: url('media/b9463653735d.webp') center/cover no-repeat;
       opacity: 0.15;
     }
     .works-hero-bg::after {
@@ -847,6 +876,32 @@
       flex-wrap: wrap;
       gap: 40px;
     }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: clamp(32px, 6vw, 100px);
+    }
+    .footer-contact {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .footer-email, .footer-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: .4em;
+      white-space: nowrap;
+      color: var(--white);
+      font-size: clamp(21px, 2.3vw, 38px);
+      font-weight: 500;
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-phone {
+      margin-top: .3em;
+      font-variant-numeric: tabular-nums;
+    }
+    .footer-email svg { color: var(--red); }
     .footer-brand h2 {
       font-family: var(--font-serif);
       font-size: 48px;
@@ -859,7 +914,7 @@
       display: flex;
       gap: 60px;
     }
-    .footer-col h4 {
+    .footer-col h4, .footer-contact h4 {
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 3px;
@@ -1238,6 +1293,7 @@
     @media (max-width: 768px) {
       .nav { padding: 12px 16px; }
       .nav-right { display: none; }
+      .nav-contact { min-height: 30px; font-size: 12px; gap: 3px; }
       .nav-logo { font-size: 16px; letter-spacing: 2px; }
       .nav-tab { padding: 8px 9px; font-size: 11px; letter-spacing: 0; }
       .hero { min-height: 520px; }
@@ -1264,6 +1320,10 @@
       .works-grid { padding: 20px 24px 60px; grid-template-columns: 1fr; }
       .footer { padding: 60px 24px 30px; }
       .footer-inner { flex-direction: column; }
+      .footer-brand { gap: 5vw; }
+      .footer-brand h2 { font-size: clamp(30px, 9vw, 48px); }
+      .footer-contact h4 { margin-bottom: 5px; }
+      .footer-email, .footer-phone { font-size: clamp(15px, 4.6vw, 24px); }
       .footer-links { flex-direction: column; gap: 30px; }
       .modal-header-info h2 { font-size: 28px; }
       .hero-stats { gap: 24px; flex-wrap: wrap; }
@@ -1272,6 +1332,8 @@
 
     @media (max-width: 480px) {
       .nav { padding: 10px 12px; }
+      .nav-left { gap: 10px; }
+      .nav-contact { min-height: 26px; font-size: 11px; letter-spacing: 0; }
       .nav-logo { font-size: 15px; letter-spacing: 1px; }
       .nav-tab { padding: 6px 7px; font-size: 10px; letter-spacing: 0; }
       .hero { min-height: 480px; }
@@ -1284,13 +1346,58 @@
       .strip-card { width: 240px; }
       .footer { padding: 50px 18px 24px; }
     }
+    @media (max-width: 365px) {
+      .nav-tab { padding-inline: 4px; }
+      .nav-contact svg { display: none; }
+    }
+    /* Keep the face above the copy on narrow screens. */
+    @media (max-width: 768px), (max-width: 1024px) and (orientation: portrait) {
+      .hero {
+        --photo-height: clamp(330px, 54svh, 570px);
+        height: auto;
+        min-height: 100svh;
+        align-items: flex-end;
+      }
+      .hero-image {
+        width: 100%;
+        height: var(--photo-height);
+        background-position: 64% 22%;
+        -webkit-mask-image: linear-gradient(180deg, black 48%, transparent 100%);
+        mask-image: linear-gradient(180deg, black 48%, transparent 100%);
+        transform: none !important;
+      }
+      .hero-image::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(10,10,10,.83), transparent 85px),
+                    linear-gradient(90deg, rgba(10,10,10,.78), transparent 66%),
+                    linear-gradient(180deg, transparent 46%, rgba(10,10,10,.8) 90%);
+      }
+      .hero-content { padding-top: calc(var(--photo-height) * .66); }
+      .hero-text { width: 100%; min-width: 0; }
+      .hero .hero-label { text-shadow: 0 1px 4px #000; }
+      .hero-actions { gap: 12px; }
+      .about-hero-bg { background-position: 66% center; }
+    }
+    @media (max-width: 480px) {
+      .hero-actions .hero-cta { padding-inline: clamp(12px, 4.5vw, 21px); gap: 8px; white-space: nowrap; }
+      .hero-subtitle { font-size: clamp(14px, 4.3vw, 17px); }
+      .hero .hero-label { letter-spacing: 3px; }
+      .modal-gallery { grid-template-columns: minmax(0,1fr); }
+    }
   </style>
 </head>
 <body>
 
   <!-- ===== NAVIGATION ===== -->
   <nav class="nav">
-    <div class="nav-logo" onclick="switchTab('home')">L<span>E</span>ON</div>
+    <div class="nav-left">
+      <div class="nav-logo" onclick="switchTab('home')">L<span>E</span>ON</div>
+      <a class="nav-contact" href="#contact">联系我
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l16 16M5 20h15V5"/></svg>
+      </a>
+    </div>
     <div class="nav-tabs">
       <button class="nav-tab active" data-tab="home" onclick="switchTab('home')">首页</button>
       <button class="nav-tab" data-tab="about" onclick="switchTab('about')">关于我</button>
@@ -1311,9 +1418,14 @@
           <div class="hero-label">个人作品集 · 2019 – 2026</div>
           <h1 class="hero-title">梁爽<br><span class="highlight">Leon</span></h1>
           <p class="hero-subtitle">品牌设计 · 活动视觉 · 游戏设计 · 文化研究<br>用设计连接文化与情感，让每个项目讲述独特的故事。</p>
-          <button class="hero-cta" onclick="switchTab('works')">
-            查看作品集 <span class="arrow">→</span>
-          </button>
+          <div class="hero-actions">
+            <button class="hero-cta" onclick="switchTab('works')">
+              查看作品集 <span class="arrow">→</span>
+            </button>
+            <a class="hero-cta secondary" href="resume.pdf" download="梁爽的简历.pdf" target="_blank" rel="noopener">
+              下载简历 <span class="arrow">↓</span>
+            </a>
+          </div>
           <div class="hero-stats">
             <div class="stat-item">
               <div class="stat-number"><span class="red">14</span></div>
@@ -1341,7 +1453,7 @@
 
       <div class="featured-grid">
         <div class="featured-item anim-scale delay-1" onclick="openModal('modal-2')">
-          <img src="project_images/萄你喜欢.jpg" alt="萄你喜欢">
+          <img src="media/46038f101474-preview.webp" decoding="async" loading="lazy" width="800" height="722" alt="萄你喜欢">
           <div class="featured-overlay">
             <div class="fo-tag">品牌设计 · 2024</div>
             <h3>萄你喜欢</h3>
@@ -1349,7 +1461,7 @@
           </div>
         </div>
         <div class="featured-item anim-scale delay-2" onclick="openModal('modal-3')">
-          <img src="project_images/榄菊趣玩.jpg" alt="榄菊趣玩">
+          <img src="media/e005b02271db-preview.webp" decoding="async" loading="lazy" width="800" height="1199" alt="榄菊趣玩">
           <div class="featured-overlay">
             <div class="fo-tag">品牌活动 · 2024</div>
             <h3>榄菊趣玩 · 驱蚊行动</h3>
@@ -1357,7 +1469,7 @@
           </div>
         </div>
         <div class="featured-item anim-scale delay-3" onclick="openModal('modal-7')">
-          <img src="project_images/球衣设计.jpg" alt="球衣设计">
+          <img src="media/c6c2e14962d7-preview.webp" decoding="async" loading="lazy" width="800" height="1062" alt="球衣设计">
           <div class="featured-overlay">
             <div class="fo-tag">研究设计 · 2025</div>
             <h3>球衣调研与设计</h3>
@@ -1381,37 +1493,37 @@
       </div>
       <div class="strip-scroll">
         <div class="strip-card" onclick="openModal('modal-1')">
-          <div class="strip-card-img"><img src="project_images/节目单.JPG" alt="阿卡贝拉"></div>
+          <div class="strip-card-img"><img src="media/b25d4027ee03-preview.webp" decoding="async" loading="lazy" width="2400" height="1802" alt="阿卡贝拉"></div>
           <div class="strip-card-tag">活动设计 · 2024</div>
           <h3>阿卡贝拉之声</h3>
           <p>音乐会活动视觉设计方案</p>
         </div>
         <div class="strip-card" onclick="openModal('modal-4')">
-          <div class="strip-card-img"><img src="project_images/赛博朋克首页.png" alt="网页设计"></div>
+          <div class="strip-card-img"><img src="media/7c7708c26641-preview.webp" decoding="async" loading="lazy" width="2144" height="1489" alt="网页设计"></div>
           <div class="strip-card-tag">网页设计 · 2025</div>
           <h3>网页与宣传设计</h3>
           <p>响应式网页与周边物料设计</p>
         </div>
         <div class="strip-card" onclick="openModal('modal-5')">
-          <div class="strip-card-img"><img src="project_images/音乐品牌首图.jpg" alt="万有音力"></div>
+          <div class="strip-card-img"><img src="media/a576a982eeb9-preview.webp" decoding="async" loading="lazy" width="1102" height="958" alt="万有音力"></div>
           <div class="strip-card-tag">品牌设计 · 2022</div>
           <h3>万有音力 SOUNOWER</h3>
           <p>音乐售卖传播平台品牌设计</p>
         </div>
         <div class="strip-card" onclick="openModal('modal-6')">
-          <div class="strip-card-img"><img src="project_images/寻味增城.jpg" alt="寻味增城"></div>
+          <div class="strip-card-img"><img src="media/b9463653735d.webp" decoding="async" loading="lazy" width="800" height="380" alt="寻味增城"></div>
           <div class="strip-card-tag">游戏设计 · 2023</div>
           <h3>寻味增城</h3>
           <p>横版闯关游戏设计</p>
         </div>
         <div class="strip-card" onclick="openModal('modal-8')">
-          <div class="strip-card-img"><img src="project_images/IP形象.jpg" alt="IP形象"></div>
+          <div class="strip-card-img"><img src="media/0561c24b0f69.webp" decoding="async" loading="lazy" width="800" height="1131" alt="IP形象"></div>
           <div class="strip-card-tag">其他作品</div>
           <h3>IP形象设计</h3>
           <p>角色概念与三视图设计</p>
         </div>
         <div class="strip-card" onclick="openModal('modal-13')">
-          <div class="strip-card-img"><img src="project_images/工具物馆.jpg" alt="工具物馆"></div>
+          <div class="strip-card-img"><img src="media/8e8ee0072f87-preview.webp" decoding="async" loading="lazy" width="800" height="600" alt="工具物馆"></div>
           <div class="strip-card-tag">其他作品</div>
           <h3>工具物馆 · 概念书</h3>
           <p>手作书工艺与工具介绍</p>
@@ -1578,7 +1690,7 @@
     <!-- Featured Article -->
     <div class="articles-featured">
       <div class="af-image img-reveal anim-scale">
-        <img src="project_images/越秀山体育场.png" alt="越秀山体育场">
+        <img data-src="media/f6d09a867ea6-preview.webp" decoding="async" loading="lazy" width="2400" height="963" alt="越秀山体育场">
       </div>
       <div class="af-content anim-up delay-2">
         <div class="section-label">硕士论文 · 2025</div>
@@ -1603,7 +1715,7 @@
       <div class="section-label anim-up" style="margin-bottom: 30px;">更多项目</div>
 
       <div class="article-row delay-1" onclick="openModal('modal-1')">
-        <div class="article-row-img"><img src="project_images/节目单.JPG" alt="阿卡贝拉"></div>
+        <div class="article-row-img"><img data-src="media/b25d4027ee03-preview.webp" decoding="async" loading="lazy" width="2400" height="1802" alt="阿卡贝拉"></div>
         <div class="article-row-info">
           <div class="ar-tag">活动设计 · 2024</div>
           <h3>阿卡贝拉之声</h3>
@@ -1613,7 +1725,7 @@
       </div>
 
       <div class="article-row delay-2" onclick="openModal('modal-2')">
-        <div class="article-row-img"><img src="project_images/萄你喜欢.jpg" alt="萄你喜欢"></div>
+        <div class="article-row-img"><img data-src="media/46038f101474-preview.webp" decoding="async" loading="lazy" width="800" height="722" alt="萄你喜欢"></div>
         <div class="article-row-info">
           <div class="ar-tag">品牌设计 · 2024</div>
           <h3>萄你喜欢</h3>
@@ -1623,7 +1735,7 @@
       </div>
 
       <div class="article-row delay-3" onclick="openModal('modal-3')">
-        <div class="article-row-img"><img src="project_images/榄菊趣玩.jpg" alt="榄菊趣玩"></div>
+        <div class="article-row-img"><img data-src="media/e005b02271db-preview.webp" decoding="async" loading="lazy" width="800" height="1199" alt="榄菊趣玩"></div>
         <div class="article-row-info">
           <div class="ar-tag">品牌活动 · 2024</div>
           <h3>榄菊趣玩 · 驱蚊行动</h3>
@@ -1633,7 +1745,7 @@
       </div>
 
       <div class="article-row delay-4" onclick="openModal('modal-6')">
-        <div class="article-row-img"><img src="project_images/寻味增城.jpg" alt="寻味增城"></div>
+        <div class="article-row-img"><img data-src="media/b9463653735d.webp" decoding="async" loading="lazy" width="800" height="380" alt="寻味增城"></div>
         <div class="article-row-info">
           <div class="ar-tag">游戏设计 · 2023</div>
           <h3>寻味增城</h3>
@@ -1643,7 +1755,7 @@
       </div>
 
       <div class="article-row delay-5" onclick="openModal('modal-13')">
-        <div class="article-row-img"><img src="project_images/工具物馆.jpg" alt="工具物馆"></div>
+        <div class="article-row-img"><img data-src="media/8e8ee0072f87-preview.webp" decoding="async" loading="lazy" width="800" height="600" alt="工具物馆"></div>
         <div class="article-row-info">
           <div class="ar-tag">书籍设计 · 2023-2025</div>
           <h3>工具物馆 · 概念书</h3>
@@ -1675,7 +1787,7 @@
 
     <div class="works-grid" id="worksGrid">
       <div class="work-card delay-1" data-category="event" onclick="openModal('modal-1')">
-        <div class="wc-image"><img src="project_images/节目单.JPG" alt="阿卡贝拉"></div>
+        <div class="wc-image"><img data-src="media/b25d4027ee03-preview.webp" decoding="async" loading="lazy" width="2400" height="1802" alt="阿卡贝拉"></div>
         <div class="wc-body">
           <div class="wc-tag">活动设计</div>
           <h3>阿卡贝拉之声</h3>
@@ -1685,7 +1797,7 @@
       </div>
 
       <div class="work-card delay-2" data-category="brand" onclick="openModal('modal-2')">
-        <div class="wc-image"><img src="project_images/萄你喜欢.jpg" alt="萄你喜欢"></div>
+        <div class="wc-image"><img data-src="media/46038f101474-preview.webp" decoding="async" loading="lazy" width="800" height="722" alt="萄你喜欢"></div>
         <div class="wc-body">
           <div class="wc-tag">品牌设计</div>
           <h3>萄你喜欢</h3>
@@ -1695,7 +1807,7 @@
       </div>
 
       <div class="work-card delay-3" data-category="brand" onclick="openModal('modal-3')">
-        <div class="wc-image"><img src="project_images/榄菊趣玩.jpg" alt="榄菊趣玩"></div>
+        <div class="wc-image"><img data-src="media/e005b02271db-preview.webp" decoding="async" loading="lazy" width="800" height="1199" alt="榄菊趣玩"></div>
         <div class="wc-body">
           <div class="wc-tag">品牌设计</div>
           <h3>榄菊趣玩 · 驱蚊行动</h3>
@@ -1705,7 +1817,7 @@
       </div>
 
       <div class="work-card delay-4" data-category="brand" onclick="openModal('modal-4')">
-        <div class="wc-image"><img src="project_images/赛博朋克首页.png" alt="网页设计"></div>
+        <div class="wc-image"><img data-src="media/7c7708c26641-preview.webp" decoding="async" loading="lazy" width="2144" height="1489" alt="网页设计"></div>
         <div class="wc-body">
           <div class="wc-tag">网页设计</div>
           <h3>网页与宣传设计</h3>
@@ -1715,7 +1827,7 @@
       </div>
 
       <div class="work-card delay-5" data-category="brand" onclick="openModal('modal-5')">
-        <div class="wc-image"><img src="project_images/音乐品牌首图.jpg" alt="万有音力"></div>
+        <div class="wc-image"><img data-src="media/a576a982eeb9-preview.webp" decoding="async" loading="lazy" width="1102" height="958" alt="万有音力"></div>
         <div class="wc-body">
           <div class="wc-tag">品牌设计</div>
           <h3>万有音力 SOUNOWER</h3>
@@ -1725,7 +1837,7 @@
       </div>
 
       <div class="work-card delay-6" data-category="game" onclick="openModal('modal-6')">
-        <div class="wc-image"><img src="project_images/寻味增城.jpg" alt="寻味增城"></div>
+        <div class="wc-image"><img data-src="media/b9463653735d.webp" decoding="async" loading="lazy" width="800" height="380" alt="寻味增城"></div>
         <div class="wc-body">
           <div class="wc-tag">游戏设计</div>
           <h3>寻味增城</h3>
@@ -1735,7 +1847,7 @@
       </div>
 
       <div class="work-card delay-1" data-category="research" onclick="openModal('modal-7')">
-        <div class="wc-image"><img src="project_images/球衣设计.jpg" alt="球衣设计"></div>
+        <div class="wc-image"><img data-src="media/c6c2e14962d7-preview.webp" decoding="async" loading="lazy" width="800" height="1062" alt="球衣设计"></div>
         <div class="wc-body">
           <div class="wc-tag">研究设计</div>
           <h3>球衣调研与设计</h3>
@@ -1745,7 +1857,7 @@
       </div>
 
       <div class="work-card delay-2" data-category="other" onclick="openModal('modal-8')">
-        <div class="wc-image"><img src="project_images/IP形象.jpg" alt="IP形象"></div>
+        <div class="wc-image"><img data-src="media/0561c24b0f69.webp" decoding="async" loading="lazy" width="800" height="1131" alt="IP形象"></div>
         <div class="wc-body">
           <div class="wc-tag">其他作品</div>
           <h3>IP形象设计</h3>
@@ -1755,7 +1867,7 @@
       </div>
 
       <div class="work-card delay-3" data-category="other" onclick="openModal('modal-9')">
-        <div class="wc-image"><img src="project_images/3D建模.jpg" alt="3D建模"></div>
+        <div class="wc-image"><img data-src="media/2179fdf84019.webp" decoding="async" loading="lazy" width="800" height="450" alt="3D建模"></div>
         <div class="wc-body">
           <div class="wc-tag">其他作品</div>
           <h3>场景 · 产品动画 · 建模设计</h3>
@@ -1765,7 +1877,7 @@
       </div>
 
       <div class="work-card delay-4" data-category="other" onclick="openModal('modal-10')">
-        <div class="wc-image"><img src="project_images/适老化设计.png" alt="高德地图"></div>
+        <div class="wc-image"><img data-src="media/931e3e322753-preview.webp" decoding="async" loading="lazy" width="2400" height="1350" alt="高德地图"></div>
         <div class="wc-body">
           <div class="wc-tag">其他作品</div>
           <h3>高德地图 APP适老化设计</h3>
@@ -1775,7 +1887,7 @@
       </div>
 
       <div class="work-card delay-5" data-category="other" onclick="openModal('modal-11')">
-        <div class="wc-image"><img src="project_images/敦煌_p147.png" alt="敦煌"></div>
+        <div class="wc-image"><img data-src="media/87cad875dade-preview.webp" decoding="async" loading="lazy" width="2400" height="1697" alt="敦煌"></div>
         <div class="wc-body">
           <div class="wc-tag">其他作品</div>
           <h3>敦煌元素 · 平面设计</h3>
@@ -1785,7 +1897,7 @@
       </div>
 
       <div class="work-card delay-6" data-category="other" onclick="openModal('modal-12')">
-        <div class="wc-image"><img src="project_images/插画.jpg" alt="插画"></div>
+        <div class="wc-image"><img data-src="media/ed25a247ce6a.webp" decoding="async" loading="lazy" width="800" height="720" alt="插画"></div>
         <div class="wc-body">
           <div class="wc-tag">其他作品</div>
           <h3>插画作品</h3>
@@ -1795,7 +1907,7 @@
       </div>
 
       <div class="work-card delay-1" data-category="other" onclick="openModal('modal-13')">
-        <div class="wc-image"><img src="project_images/工具物馆.jpg" alt="工具物馆"></div>
+        <div class="wc-image"><img data-src="media/8e8ee0072f87-preview.webp" decoding="async" loading="lazy" width="800" height="600" alt="工具物馆"></div>
         <div class="wc-body">
           <div class="wc-tag">其他作品</div>
           <h3>工具物馆 · 概念书</h3>
@@ -1805,7 +1917,7 @@
       </div>
 
       <div class="work-card delay-2" data-category="other" onclick="openModal('modal-14')">
-        <div class="wc-image"><img src="project_images/国画合集.png" alt="国画"></div>
+        <div class="wc-image"><img data-src="media/a5f876a010fd-preview.webp" decoding="async" loading="lazy" width="2400" height="1350" alt="国画"></div>
         <div class="wc-body">
           <div class="wc-tag">其他作品</div>
           <h3>国画作品</h3>
@@ -1817,10 +1929,17 @@
   </section>
 
   <!-- ===== FOOTER ===== -->
-  <footer class="footer">
+  <footer class="footer" id="contact">
     <div class="footer-inner">
       <div class="footer-brand">
         <h2>梁爽<br><span>Leon</span></h2>
+        <div class="footer-contact">
+          <h4>联系我</h4>
+          <a class="footer-email" href="mailto:841358813@qq.com">841358813@qq.com
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20L20 4M5 4h15v15"/></svg>
+          </a>
+          <a class="footer-phone" href="tel:+8613119523224" aria-label="拨打手机 13119523224">131 1952 3224</a>
+        </div>
       </div>
       <div class="footer-links">
         <div class="footer-col">
@@ -1829,12 +1948,6 @@
           <a href="#" onclick="switchTab('about'); return false;">关于我</a>
           <a href="#" onclick="switchTab('articles'); return false;">我的文章</a>
           <a href="#" onclick="switchTab('works'); return false;">我的作品</a>
-        </div>
-        <div class="footer-col">
-          <h4>联系</h4>
-          <a href="#">Instagram</a>
-          <a href="#">Behance</a>
-          <a href="mailto:841358813@qq.com">邮箱</a>
         </div>
       </div>
       <div class="footer-copy">
@@ -1848,7 +1961,7 @@
 
   <div id="modal-1" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content" onclick="event.stopPropagation()">
-      <div class="modal-hero-img"><img src="project_images/节目单.JPG" alt="阿卡贝拉之声"></div>
+      <div class="modal-hero-img"><img data-src="media/b25d4027ee03.jpg" decoding="async" loading="lazy" width="2400" height="1802" alt="阿卡贝拉之声"></div>
       <div class="modal-header-info">
         <div class="mh-tag">活动设计 · 2024</div>
         <h2>阿卡贝拉之声</h2>
@@ -1858,18 +1971,18 @@
         <h4>主视觉与背景墙</h4>
         <p>主视觉延续橙渐变旋律，以抽象声波勾勒阿卡贝拉的活力与层次。舞台背景墙延伸同一视觉语言，强化现场沉浸感，使音乐与视觉共振，提升整体艺术表现与品牌识别。</p>
         <div class="modal-gallery">
-          <img src="project_images/阿卡贝拉_p7.jpg" alt="阿卡贝拉主视觉与背景墙" class="full-width">
+          <img data-src="media/9e6f7d38c8a3.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="阿卡贝拉主视觉与背景墙" class="full-width">
         </div>
         <h4>节目单设计</h4>
         <p>节目单的设计以跃动橙渐变呼应人声热情，节目单清晰呈现乐团的特色及演出流程。设计融合主视觉海报与相关信息，兼具艺术美与实用功能，引导观众沉浸声线之旅。</p>
         <div class="modal-gallery">
-          <img src="project_images/阿卡贝拉_p8.jpg" alt="阿卡贝拉节目单设计" class="full-width">
+          <img data-src="media/97e6621baa16.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="阿卡贝拉节目单设计" class="full-width">
         </div>
         <h4>插画形象与周边</h4>
         <p>设计专属插画形象，延展至各类周边产品，包括手提袋、徽章、海报等，形成完整的视觉体系，增强活动的品牌识别度与观众参与感。</p>
         <div class="modal-gallery">
-          <img src="project_images/阿卡贝拉_p9.jpg" alt="阿卡贝拉插画形象与周边1" class="full-width">
-          <img src="project_images/阿卡贝拉_p10.jpg" alt="阿卡贝拉插画形象与周边2" class="full-width">
+          <img data-src="media/696d194022f8.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="阿卡贝拉插画形象与周边1" class="full-width">
+          <img data-src="media/95824dc9b17e.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="阿卡贝拉插画形象与周边2" class="full-width">
         </div>
       </div>
     </div>
@@ -1877,7 +1990,7 @@
 
   <div id="modal-2" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content" onclick="event.stopPropagation()">
-      <div class="modal-hero-img"><img src="project_images/萄你喜欢.jpg" alt="萄你喜欢"></div>
+      <div class="modal-hero-img"><img data-src="media/46038f101474.webp" decoding="async" loading="lazy" width="800" height="722" alt="萄你喜欢"></div>
       <div class="modal-header-info">
         <div class="mh-tag">品牌设计 · 2024</div>
         <h2>萄你喜欢</h2>
@@ -1887,37 +2000,37 @@
         <h4>品牌策略</h4>
         <p>通过深入调研，明确品牌定位与目标受众，制定品牌升级策略。以"萄你喜欢"为品牌口号，借助谐音朗朗上口，兼具趣味性与品类关联性，拉近与年轻消费群体的距离。</p>
         <div class="modal-gallery">
-          <img src="project_images/萄你喜欢_p13.jpg" alt="萄你喜欢品牌概览" class="full-width">
+          <img data-src="media/6e2804cf2098.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="萄你喜欢品牌概览" class="full-width">
         </div>
         <h4>设计策略与解决方案</h4>
         <p>从品牌基因延续、视觉系统重构、触点体验升级三个维度出发，保留复古基调与客户识别度的标识设计，建立充满葡式风格的撞色体系，全面革新包装与周边物料。</p>
         <div class="modal-gallery">
-          <img src="project_images/萄你喜欢_p15.jpg" alt="萄你喜欢设计策略" class="full-width">
+          <img data-src="media/7e09b6b5fb03.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="萄你喜欢设计策略" class="full-width">
         </div>
         <h4>品牌标识与色彩</h4>
         <p>对原有Logo进行精细化优化和标准制图，色彩系统选用灵感来源于葡萄牙传统瓷砖（Azulejos）的紫粉、阳橙、森绿、米白四色体系。</p>
         <div class="modal-gallery">
-          <img src="project_images/萄你喜欢_p16.jpg" alt="萄你喜欢标识与色彩" class="full-width">
+          <img data-src="media/55fa0c4dfb95.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="萄你喜欢标识与色彩" class="full-width">
         </div>
         <h4>字体与品牌口号</h4>
         <p>品牌口号"葡式点心 萄你喜欢"借助谐音，朗朗上口，兼具趣味性与品类关联性。字体通过复古风格的老式印刷体选用，表现品牌的时代性。</p>
         <div class="modal-gallery">
-          <img src="project_images/萄你喜欢_p17.jpg" alt="萄你喜欢字体与口号" class="full-width">
+          <img data-src="media/195a3e1f150c.webp" decoding="async" loading="lazy" width="2400" height="1350" alt="萄你喜欢字体与口号" class="full-width">
         </div>
         <h4>包装设计与应用</h4>
         <p>设计包装纸、产品包装、葡砖特色徽章、手提纸袋、名片等周边物料，以及店内陈设方案，全面提升品牌形象与消费体验。</p>
         <div class="modal-gallery">
-          <img src="project_images/萄你喜欢_p18.jpg" alt="萄你喜欢包装设计" class="full-width">
-          <img src="project_images/萄你喜欢_p19.jpg" alt="萄你喜欢产品包装" class="full-width">
-          <img src="project_images/萄你喜欢_p20.jpg" alt="萄你喜欢徽章" class="full-width">
-          <img src="project_images/萄你喜欢_p21.jpg" alt="萄你喜欢手提袋" class="full-width">
-          <img src="project_images/萄你喜欢_p22.jpg" alt="萄你喜欢店内陈设" class="full-width">
+          <img data-src="media/22305a0137c2.webp" decoding="async" loading="lazy" width="2400" height="1350" alt="萄你喜欢包装设计" class="full-width">
+          <img data-src="media/f5387c2baee2.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="萄你喜欢产品包装" class="full-width">
+          <img data-src="media/c5fcd464fc25.webp" decoding="async" loading="lazy" width="2400" height="1350" alt="萄你喜欢徽章" class="full-width">
+          <img data-src="media/08cde89e8894.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="萄你喜欢手提袋" class="full-width">
+          <img data-src="media/8bf7290f18ea.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="萄你喜欢店内陈设" class="full-width">
         </div>
         <h4>线上小程序</h4>
         <p>完成小程序低保真原型图设计与高保真界面设计，拓展线上销售渠道，实现线上线下融合的品牌体验。</p>
         <div class="modal-gallery">
-          <img src="project_images/萄你喜欢_p23.jpg" alt="萄你喜欢小程序原型" class="full-width">
-          <img src="project_images/萄你喜欢_p24.jpg" alt="萄喜欢小程序界面" class="full-width">
+          <img data-src="media/3479d6b1d749.webp" decoding="async" loading="lazy" width="2400" height="1350" alt="萄你喜欢小程序原型" class="full-width">
+          <img data-src="media/388ef2e9cea3.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="萄喜欢小程序界面" class="full-width">
         </div>
       </div>
     </div>
@@ -1925,7 +2038,7 @@
 
   <div id="modal-3" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content" onclick="event.stopPropagation()">
-      <div class="modal-hero-img"><img src="project_images/榄菊趣玩.jpg" alt="榄菊趣玩"></div>
+      <div class="modal-hero-img"><img data-src="media/e005b02271db.webp" decoding="async" loading="lazy" width="800" height="1199" alt="榄菊趣玩"></div>
       <div class="modal-header-info">
         <div class="mh-tag">品牌活动 · 2024</div>
         <h2>榄菊趣玩 · 驱蚊行动</h2>
@@ -1935,31 +2048,31 @@
         <h4>活动主题</h4>
         <p>本次榄菊趣玩活动以"夏日露营 榄菊在行"为主题，通过创意传递有趣、健康、舒适的生活理念，为创造一个清新、宜居的夏日环境而努力。</p>
         <div class="modal-gallery">
-          <img src="project_images/榄菊趣玩_p27.jpg" alt="榄菊趣玩活动概览" class="full-width">
+          <img data-src="media/bdd60edb29b2.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="榄菊趣玩活动概览" class="full-width">
         </div>
         <h4>活动主题色与字体</h4>
         <p>以生机绿（#67DE50）、森林绿（#0F100D）、纯净白（#E8E8E8）为主色调，搭配活动专属字体，营造清新自然的夏日露营氛围。</p>
         <div class="modal-gallery">
-          <img src="project_images/榄菊趣玩_p28.jpg" alt="榄菊趣玩主题色" class="full-width">
-          <img src="project_images/榄菊趣玩_p29.jpg" alt="榄菊趣玩字体" class="full-width">
+          <img data-src="media/7102be29f634.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="榄菊趣玩主题色" class="full-width">
+          <img data-src="media/f62a0bcb07b0.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="榄菊趣玩字体" class="full-width">
         </div>
         <h4>IP形象设计</h4>
         <p>设计核心IP形象"菊小象"，完成三视图设计，构建完整的品牌视觉体系。菊小象是一只热爱户外活动的大象，夏天爱喷水解暑，梦想是守护每个家庭不受蚊子侵扰。</p>
         <div class="modal-gallery">
-          <img src="project_images/榄菊趣玩_p31.jpg" alt="榄菊趣玩IP形象" class="full-width">
+          <img data-src="media/7c9d41941498.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="榄菊趣玩IP形象" class="full-width">
         </div>
         <h4>IP延展与3D场景</h4>
         <p>IP形象延展至拍照框、表情包等多种形态，并完成3D场景展示，丰富品牌视觉表达。</p>
         <div class="modal-gallery">
-          <img src="project_images/榄菊趣玩_p32.jpg" alt="榄菊趣玩IP延展" class="full-width">
-          <img src="project_images/榄菊趣玩_p33.jpg" alt="榄菊趣玩3D场景" class="full-width">
+          <img data-src="media/2a1231fc7880.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="榄菊趣玩IP延展" class="full-width">
+          <img data-src="media/a5fc0156fa2b.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="榄菊趣玩3D场景" class="full-width">
         </div>
         <h4>文创周边与宣传海报</h4>
         <p>完成文创周边设计（门票、水杯、口罩、手机壳、帆布袋等）、宣传海报设计等系列物料，传递有趣、健康、舒适的生活理念。</p>
         <div class="modal-gallery">
-          <img src="project_images/榄菊趣玩_p34.jpg" alt="榄菊趣玩文创周边" class="full-width">
-          <img src="project_images/榄菊趣玩_p35.jpg" alt="榄菊趣玩周边产品" class="full-width">
-          <img src="project_images/榄菊海报.jpg" alt="榄菊趣玩宣传海报" class="full-width">
+          <img data-src="media/c26f0599414c.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="榄菊趣玩文创周边" class="full-width">
+          <img data-src="media/c0f95c3ed974.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="榄菊趣玩周边产品" class="full-width">
+          <img data-src="media/be79a0056db0.webp" decoding="async" loading="lazy" width="800" height="1131" alt="榄菊趣玩宣传海报" class="full-width">
         </div>
       </div>
     </div>
@@ -1967,7 +2080,7 @@
 
   <div id="modal-4" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content" onclick="event.stopPropagation()">
-      <div class="modal-hero-img"><img src="project_images/赛博朋克首页.png" alt="网页设计"></div>
+      <div class="modal-hero-img"><img data-src="media/7c7708c26641.webp" decoding="async" loading="lazy" width="2144" height="1489" alt="网页设计"></div>
       <div class="modal-header-info">
         <div class="mh-tag">网页设计 · 2025</div>
         <h2>网页与宣传设计</h2>
@@ -1977,38 +2090,38 @@
         <h4>首页</h4>
         <p>以赛博朋克风格为基调，黄黑撞色搭配动漫角色视觉，打造沉浸式的"边缘行者"世界入口。</p>
         <div class="modal-gallery">
-          <img src="project_images/赛博朋克_p37.jpg" alt="赛博朋克首页" class="full-width">
+          <img data-src="media/3693e465e4ed.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="赛博朋克首页" class="full-width">
         </div>
         <h4>人物展示</h4>
         <p>展示动画中的核心角色，包括大卫·马丁内斯、露西、瑞贝卡等，配合角色立绘与文字介绍。</p>
         <div class="modal-gallery">
-          <img src="project_images/赛博朋克_p38.jpg" alt="赛博朋克人物展示" class="full-width">
+          <img data-src="media/df86ac36c810.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="赛博朋克人物展示" class="full-width">
         </div>
         <h4>图文延展</h4>
         <p>原画集展示模块，呈现《赛博朋克 边缘行者》画集内容，包含角色原画与设定资料。</p>
         <div class="modal-gallery">
-          <img src="project_images/赛博朋克_p39.jpg" alt="赛博朋克图文延展" class="full-width">
+          <img data-src="media/d637059a2135.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="赛博朋克图文延展" class="full-width">
         </div>
         <h4>周边设计</h4>
         <p>周边贩售模块，展示角色立牌、人物徽章、场景立牌等各式周边产品。</p>
         <div class="modal-gallery">
-          <img src="project_images/赛博朋克_p40.jpg" alt="赛博朋克周边设计" class="full-width">
+          <img data-src="media/87e8734ed77f.webp" decoding="async" loading="lazy" width="2400" height="1350" alt="赛博朋克周边设计" class="full-width">
         </div>
         <h4>视频观看</h4>
         <p>在线观看模块，支持分集播放动画内容，底部展示合作品牌标识。</p>
         <div class="modal-gallery">
-          <img src="project_images/赛博朋克_p41.jpg" alt="赛博朋克视频观看" class="full-width">
+          <img data-src="media/b54b0ee99889.webp" decoding="async" loading="lazy" width="2400" height="1350" alt="赛博朋克视频观看" class="full-width">
         </div>
         <h4>手机端页面与周边物料</h4>
         <p>完成手机端页面适配设计，确保在不同设备上均有良好的浏览体验，同时展示配套周边物料。</p>
         <div class="modal-gallery">
-          <img src="project_images/赛博朋克_p42.jpg" alt="赛博朋克手机端页面" class="full-width">
-          <img src="project_images/赛博朋克_p43.jpg" alt="赛博朋克手机端详情" class="full-width">
+          <img data-src="media/537c94a86c47.webp" decoding="async" loading="lazy" width="2400" height="1350" alt="赛博朋克手机端页面" class="full-width">
+          <img data-src="media/e948d4862837.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="赛博朋克手机端详情" class="full-width">
         </div>
         <h4>页面总览</h4>
         <p>手机浏览页与PC浏览页的完整页面总览，展示多端适配效果。</p>
         <div class="modal-gallery">
-          <img src="project_images/赛博朋克_p44.jpg" alt="赛博朋克页面总览" class="full-width">
+          <img data-src="media/bafb3b8ec998.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="赛博朋克页面总览" class="full-width">
         </div>
       </div>
     </div>
@@ -2016,7 +2129,7 @@
 
   <div id="modal-5" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content" onclick="event.stopPropagation()">
-      <div class="modal-hero-img"><img src="project_images/音乐品牌首图.jpg" alt="万有音力"></div>
+      <div class="modal-hero-img"><img data-src="media/a576a982eeb9.webp" decoding="async" loading="lazy" width="1102" height="958" alt="万有音力"></div>
       <div class="modal-header-info">
         <div class="mh-tag">品牌设计 · 2022</div>
         <h2>万有音力 SOUNOWER</h2>
@@ -2026,24 +2139,24 @@
         <h4>品牌理念</h4>
         <p>"SOUNOWER"取自单词"sound"+"power"的结合，象征着音乐这一独特的艺术形式对人一代又一代的人们始终拥有者无穷的吸引力，如同宇宙中的万有引力一样永恒不变。品牌将通过音乐售货机的形式，如同一台穿梭在时空当中的时光机，里面囊括了不同年代的精彩音乐，从CD到黑胶唱片再到流媒体，一应俱全。</p>
         <div class="modal-gallery">
-          <img src="project_images/万有音力_p46.jpg" alt="万有音力品牌方案" class="full-width">
+          <img data-src="media/b318d5ddf968.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="万有音力品牌方案" class="full-width">
         </div>
         <h4>SWOT分析与品牌定位</h4>
         <p>通过SWOT分析明确品牌优势、劣势、机会与威胁，确定品牌定位为音乐销售平台与音乐周边输出，目标受众为18-27岁热爱音乐的年轻人。</p>
         <div class="modal-gallery">
-          <img src="project_images/万有音力_p47.jpg" alt="万有音力SWOT分析" class="full-width">
+          <img data-src="media/c138463ac16c.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="万有音力SWOT分析" class="full-width">
         </div>
         <h4>标识设计与品牌色彩</h4>
         <p>标志设计结合音符和声波的象征图形，通过高辨识度的橙色和黑色进行色彩搭配。品牌口号"Music at all 音乐不止音乐"，字体选用带有锐角的设计与橙色元素呼应。</p>
         <div class="modal-gallery">
-          <img src="project_images/万有音力_p48.jpg" alt="万有音力标识设计" class="full-width">
+          <img data-src="media/b705127dfdec.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="万有音力标识设计" class="full-width">
         </div>
         <h4>项目成果展示</h4>
         <p>品牌视觉延展至海报系列、户外广告、巴士车身、信封信纸、CD包装及音乐售货机等多种媒介，形成完整的品牌视觉体系。</p>
         <div class="modal-gallery">
-          <img src="project_images/万有音力_p49.jpg" alt="万有音力项目成果1" class="full-width">
-          <img src="project_images/万有音力_p50.jpg" alt="万有音力海报系列" class="full-width">
-          <img src="project_images/万有音力_p51.jpg" alt="万有音力品牌应用" class="full-width">
+          <img data-src="media/0bda1865996b.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="万有音力项目成果1" class="full-width">
+          <img data-src="media/6d86de8d6365.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="万有音力海报系列" class="full-width">
+          <img data-src="media/4a4799820d80.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="万有音力品牌应用" class="full-width">
         </div>
       </div>
     </div>
@@ -2051,7 +2164,7 @@
 
   <div id="modal-6" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content" onclick="event.stopPropagation()">
-      <div class="modal-hero-img"><img src="project_images/寻味增城.jpg" alt="寻味增城"></div>
+      <div class="modal-hero-img"><img data-src="media/b9463653735d.webp" decoding="async" loading="lazy" width="800" height="380" alt="寻味增城"></div>
       <div class="modal-header-info">
         <div class="mh-tag">游戏设计 · 2023</div>
         <h2>寻味增城</h2>
@@ -2061,33 +2174,33 @@
         <h4>游戏设定</h4>
         <p>游戏采用横版闯关类型的游玩方式，沉浸式的带领玩家以增城本地的各个著名景点作为关卡背景，进行一趟从非遗美食走向增城本地的风土人情的寻味旅程。页面展示了完整的游戏大纲、场景设计原型与角色设定。</p>
         <div class="modal-gallery">
-          <img src="project_images/寻味增城_p54.jpg" alt="寻味增城游戏设定" class="full-width">
+          <img data-src="media/93b3ce1814ef.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="寻味增城游戏设定" class="full-width">
         </div>
         <h4>角色设计</h4>
         <p>游戏主IP角色形象的设计灵感来源于《山海经》中的天吴。角色设定为人面虎身、八首八尾，性格酷爱美食、热爱冒险，是狩猎神。展示了角色的奔跑形态、受伤状态等动画帧，以及寻味之旅的游戏地图与关卡路线。</p>
         <div class="modal-gallery">
-          <img src="project_images/寻味增城_p53.jpg" alt="寻味增城角色设计" class="full-width">
+          <img data-src="media/cd290b380ac0.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="寻味增城角色设计" class="full-width">
         </div>
         <h4>场景设计</h4>
         <p>游戏中的场景将采用增城本地特色建筑风格的建筑作为原型，力图将增城本土的风光风貌进行艺术化处理后进行展示，让玩家们在游玩这款游戏的时候更具有沉浸感。从瓜岭古村到增城米酒商行，每个场景都经过精心还原。</p>
         <div class="modal-gallery">
-          <img src="project_images/寻味增城_p55.jpg" alt="寻味增城场景设计一" class="full-width">
-          <img src="project_images/寻味增城_p56.jpg" alt="寻味增城场景设计二" class="full-width">
+          <img data-src="media/5752adc69357.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="寻味增城场景设计一" class="full-width">
+          <img data-src="media/bd1b89daafc7.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="寻味增城场景设计二" class="full-width">
         </div>
         <h4>游戏关卡</h4>
         <p>游戏分为五个关卡风格，囊括了从增城户外的自然景色到本土独特的传统古建筑，再到现代都市与城镇街道，将增城的城市特色浓缩进的游戏地图中。玩家将通过时间的顺序伴随着出色的配乐跟随着非遗美食的脚步逐一探索。</p>
         <div class="modal-gallery">
-          <img src="project_images/寻味增城_p57.jpg" alt="寻味增城游戏关卡" class="full-width">
+          <img data-src="media/efcb0bac3620.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="寻味增城游戏关卡" class="full-width">
         </div>
         <h4>海报展示</h4>
         <p>设计游戏宣传海报，展现游戏特色与增城文化，提升游戏的知名度与吸引力。海报融合像素风格场景与游戏IP角色，呈现独特的视觉风格。</p>
         <div class="modal-gallery">
-          <img src="project_images/寻味增城_p58.jpg" alt="寻味增城海报展示" class="full-width">
+          <img data-src="media/9b6c934c1820.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="寻味增城海报展示" class="full-width">
         </div>
         <h4>周边展示</h4>
         <p>设计游戏周边产品，包括手机壳、帆布袋、像素风徽章等，将游戏中的角色与场景元素融入日常生活用品，展现游戏特色与增城文化。</p>
         <div class="modal-gallery">
-          <img src="project_images/寻味增城_p59.jpg" alt="寻味增城周边展示" class="full-width">
+          <img data-src="media/d92c9906d70c.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="寻味增城周边展示" class="full-width">
         </div>
       </div>
     </div>
@@ -2095,7 +2208,7 @@
 
   <div id="modal-7" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content" onclick="event.stopPropagation()">
-      <div class="modal-hero-img"><img src="project_images/球衣设计.jpg" alt="球衣设计"></div>
+      <div class="modal-hero-img"><img data-src="media/c6c2e14962d7.webp" decoding="async" loading="lazy" width="800" height="1062" alt="球衣设计"></div>
       <div class="modal-header-info">
         <div class="mh-tag">研究设计 · 2025</div>
         <h2>球衣调研与设计</h2>
@@ -2105,27 +2218,27 @@
         <h4>研究框架</h4>
         <p>研究以社会认同理论与球衣设计的发展演变的设计类型为框架，基于球衣设计的视角，探讨其在越秀山社区足球文化建构中的作用与潜力。透过文献分析、问卷调查、田野调查、视觉分析与设计实验等方法展开研究。</p>
         <div class="modal-gallery">
-          <img src="project_images/球衣设计_p61.jpg" alt="球衣设计研究框架" class="full-width">
+          <img data-src="media/83522306e1a9.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="球衣设计研究框架" class="full-width">
         </div>
         <h4>配色与选用</h4>
         <p>选用以暗红色（#932D1D）为主体配色，辅以降低饱和度的乳白色（#E7DCCC）与黑色（#000000）作为点缀色。调研发现约60%的人群认为广州足球的代表色是红色。</p>
         <div class="modal-gallery">
-          <img src="project_images/球衣设计_p62.jpg" alt="球衣设计配色" class="full-width">
+          <img data-src="media/4d4e9516a59f.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="球衣设计配色" class="full-width">
         </div>
         <h4>徽章与标识设计</h4>
         <p>徽章设计融合五羊雕像、"GZ"字样、圣心大教堂彩色玻璃色块结构与体育场俯视外形特征。广州足球徽章标志融入起始年份"1954"与越秀山体育场的牌坊样式。</p>
         <div class="modal-gallery">
-          <img src="project_images/球衣设计_p63.jpg" alt="球衣设计徽章" class="full-width">
+          <img data-src="media/af7066c5b5d6.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="球衣设计徽章" class="full-width">
         </div>
         <h4>字体设计</h4>
         <p>球衣字体设计灵感来源于广州红专厂中的复古工业风格，采用断点设计的无衬线繁体字体，呈现工业墙绘的印刷风格与复古感。</p>
         <div class="modal-gallery">
-          <img src="project_images/球衣设计_p64.jpg" alt="球衣设计字体" class="full-width">
+          <img data-src="media/86ac485365ed.webp" decoding="async" loading="lazy" width="2400" height="1350" alt="球衣设计字体" class="full-width">
         </div>
         <h4>球衣设计与周边</h4>
         <p>通过设计实践的尝试将城市文化元素与传统进行了融合与创新，设计出一系列的广州足球文化的标识元素与相关球衣设计和周边设计，通过这种设计驱动的方式，为社区健康推广与体育文化建设提供新思路与新方法。</p>
         <div class="modal-gallery">
-          <img src="project_images/球衣设计_p65.jpg" alt="球衣设计成品" class="full-width">
+          <img data-src="media/af2f12762af3.jpg" decoding="async" loading="lazy" width="2400" height="1350" alt="球衣设计成品" class="full-width">
         </div>
       </div>
     </div>
@@ -2133,7 +2246,7 @@
 
   <div id="modal-8" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content" onclick="event.stopPropagation()">
-      <div class="modal-hero-img"><img src="project_images/IP形象.jpg" alt="IP形象"></div>
+      <div class="modal-hero-img"><img data-src="media/0561c24b0f69.webp" decoding="async" loading="lazy" width="800" height="1131" alt="IP形象"></div>
       <div class="modal-header-info">
         <div class="mh-tag">其他作品 · 2023-2025</div>
         <h2>IP形象设计</h2>
@@ -2143,7 +2256,7 @@
         <h4>设计理念</h4>
         <p>IP形象设计注重角色的个性表达与情感连接，通过独特的造型语言与色彩搭配，创造具有辨识度与亲和力的角色形象。</p>
         <div class="modal-gallery">
-          <img src="project_images/IP形象_full.jpg" alt="IP形象完整展示" class="full-width">
+          <img data-src="media/ab8bb7a632b8.jpg" decoding="async" loading="lazy" width="565" height="2400" alt="IP形象完整展示" class="full-width">
         </div>
         <h4>设计内容</h4>
         <p>包含角色概念设计、三视图绘制、表情延展设计、动作姿态设计等，为角色的多维度应用提供完整的视觉基础。</p>
@@ -2153,7 +2266,7 @@
 
   <div id="modal-9" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content" onclick="event.stopPropagation()">
-      <div class="modal-hero-img"><img src="project_images/3D建模.jpg" alt="3D建模"></div>
+      <div class="modal-hero-img"><img data-src="media/2179fdf84019.webp" decoding="async" loading="lazy" width="800" height="450" alt="3D建模"></div>
       <div class="modal-header-info">
         <div class="mh-tag">其他作品</div>
         <h2>场景 · 产品动画 · 建模设计</h2>
@@ -2163,7 +2276,7 @@
         <h4>场景设计</h4>
         <p>运用Blender等三维软件进行场景搭建，注重光影效果与材质表现，创造具有沉浸感的三维空间。</p>
         <div class="modal-gallery">
-          <img src="project_images/3D建模_full.jpg" alt="3D建模完整展示" class="full-width">
+          <img data-src="media/d22820a6b0f6.webp" decoding="async" loading="lazy" width="1200" height="2033" alt="3D建模完整展示" class="full-width">
         </div>
         <h4>产品动画</h4>
         <p>制作产品动画展示，通过动态视觉呈现产品特点与使用场景，提升产品的视觉吸引力与传播效果。</p>
@@ -2175,7 +2288,7 @@
 
   <div id="modal-10" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content" onclick="event.stopPropagation()">
-      <div class="modal-hero-img"><img src="project_images/适老化设计.png" alt="高德地图"></div>
+      <div class="modal-hero-img"><img data-src="media/931e3e322753.webp" decoding="async" loading="lazy" width="2400" height="1350" alt="高德地图"></div>
       <div class="modal-header-info">
         <div class="mh-tag">其他作品</div>
         <h2>高德地图 APP适老化设计</h2>
@@ -2185,7 +2298,7 @@
         <h4>设计目标</h4>
         <p>通过适老化设计，降低老年用户的使用门槛，提升操作的便捷性与舒适度，让科技真正服务于人。</p>
         <div class="modal-gallery">
-          <img src="project_images/适老化设计.png" alt="高德地图适老化设计" class="full-width">
+          <img data-src="media/931e3e322753.webp" decoding="async" loading="lazy" width="2400" height="1350" alt="高德地图适老化设计" class="full-width">
         </div>
         <h4>设计原则</h4>
         <p>遵循无障碍设计原则，优化字体大小、对比度、交互方式等，确保老年用户能够轻松理解与操作。</p>
@@ -2197,7 +2310,7 @@
 
   <div id="modal-11" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content" onclick="event.stopPropagation()">
-      <div class="modal-hero-img"><img src="project_images/敦煌_p147.png" alt="敦煌"></div>
+      <div class="modal-hero-img"><img data-src="media/87cad875dade.webp" decoding="async" loading="lazy" width="2400" height="1697" alt="敦煌"></div>
       <div class="modal-header-info">
         <div class="mh-tag">其他作品</div>
         <h2>敦煌元素 · 平面设计</h2>
@@ -2207,25 +2320,25 @@
         <h4>主视觉设计</h4>
         <p>以敦煌飞天人物为核心视觉元素，采用像素艺术风格重新演绎传统敦煌壁画形象。设计四款不同场景背景——红色波点、沙漠落日、紫色夜景与蓝天绿地，展现敦煌文化的多元意境。</p>
         <div class="modal-gallery">
-          <img src="project_images/敦煌_p147.png" alt="敦煌主视觉-红色" class="full-width">
-          <img src="project_images/敦煌_p148.png" alt="敦煌主视觉-沙漠" class="full-width">
-          <img src="project_images/敦煌_p149.png" alt="敦煌主视觉-夜景" class="full-width">
-          <img src="project_images/敦煌_p150.png" alt="敦煌主视觉-蓝天" class="full-width">
+          <img data-src="media/87cad875dade.webp" decoding="async" loading="lazy" width="2400" height="1697" alt="敦煌主视觉-红色" class="full-width">
+          <img data-src="media/61b3192e38ce.webp" decoding="async" loading="lazy" width="2400" height="1697" alt="敦煌主视觉-沙漠" class="full-width">
+          <img data-src="media/22c9fe9b53cc.webp" decoding="async" loading="lazy" width="2400" height="1697" alt="敦煌主视觉-夜景" class="full-width">
+          <img data-src="media/e0286d3b20fc.webp" decoding="async" loading="lazy" width="2400" height="1697" alt="敦煌主视觉-蓝天" class="full-width">
         </div>
         <h4>产品包装设计</h4>
         <p>将敦煌飞天像素形象应用于易拉罐包装设计，通过3D渲染展示产品在不同场景中的视觉效果。设计涵盖拱门展台、礼盒套装、折扇背景与紫色空间等多种展示方式，呈现传统与现代融合的产品美学。</p>
         <div class="modal-gallery">
-          <img src="project_images/敦煌_p151.jpeg" alt="敦煌包装-拱门展台" class="full-width">
-          <img src="project_images/敦煌_p152.jpeg" alt="敦煌包装-礼盒套装" class="full-width">
-          <img src="project_images/敦煌_p153.jpeg" alt="敦煌包装-折扇背景" class="full-width">
-          <img src="project_images/敦煌_p154.jpeg" alt="敦煌包装-紫色空间" class="full-width">
+          <img data-src="media/647eb5d7f14d.webp" decoding="async" loading="lazy" width="2400" height="1800" alt="敦煌包装-拱门展台" class="full-width">
+          <img data-src="media/5f058719aa6a.webp" decoding="async" loading="lazy" width="2400" height="1800" alt="敦煌包装-礼盒套装" class="full-width">
+          <img data-src="media/2c4515fc0dcb.webp" decoding="async" loading="lazy" width="2400" height="1800" alt="敦煌包装-折扇背景" class="full-width">
+          <img data-src="media/535bf5198152.webp" decoding="async" loading="lazy" width="2400" height="1800" alt="敦煌包装-紫色空间" class="full-width">
         </div>
         <h4>系列延展</h4>
         <p>三款配色方案分别以绿色、橙色、紫色为主调，搭配"DUN HUANG"像素字体背景，形成完整的品牌视觉体系，展现敦煌元素的当代表达。</p>
         <div class="modal-gallery">
-          <img src="project_images/敦煌_p155.jpeg" alt="敦煌系列-绿色" class="full-width">
-          <img src="project_images/敦煌_p156.jpeg" alt="敦煌系列-橙色" class="full-width">
-          <img src="project_images/敦煌_p157.jpeg" alt="敦煌系列-紫色" class="full-width">
+          <img data-src="media/34c1f25eeab0.webp" decoding="async" loading="lazy" width="2400" height="1697" alt="敦煌系列-绿色" class="full-width">
+          <img data-src="media/b89393c93725.webp" decoding="async" loading="lazy" width="2400" height="1697" alt="敦煌系列-橙色" class="full-width">
+          <img data-src="media/9342f3d6a633.webp" decoding="async" loading="lazy" width="2400" height="1697" alt="敦煌系列-紫色" class="full-width">
         </div>
       </div>
     </div>
@@ -2233,7 +2346,7 @@
 
   <div id="modal-12" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content" onclick="event.stopPropagation()">
-      <div class="modal-hero-img"><img src="project_images/插画.jpg" alt="插画"></div>
+      <div class="modal-hero-img"><img data-src="media/ed25a247ce6a.webp" decoding="async" loading="lazy" width="800" height="720" alt="插画"></div>
       <div class="modal-header-info">
         <div class="mh-tag">其他作品</div>
         <h2>插画作品</h2>
@@ -2243,7 +2356,7 @@
         <h4>创作理念</h4>
         <p>插画是视觉叙事的重要方式，通过独特的绘画语言传达情感与故事，展现个人对世界的观察与理解。</p>
         <div class="modal-gallery">
-          <img src="project_images/插画_full.jpg" alt="插画完整展示" class="full-width">
+          <img data-src="media/1f7e1cecd2df.jpg" decoding="async" loading="lazy" width="795" height="2400" alt="插画完整展示" class="full-width">
         </div>
         <h4>作品特点</h4>
         <p>作品涵盖多种风格与主题，从写实到抽象，从人物到场景，展现多元化的艺术表达能力与创作潜力。</p>
@@ -2253,7 +2366,7 @@
 
   <div id="modal-13" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content" onclick="event.stopPropagation()">
-      <div class="modal-hero-img"><img src="project_images/工具物馆.jpg" alt="工具物馆"></div>
+      <div class="modal-hero-img"><img data-src="media/8e8ee0072f87.jpg" decoding="async" loading="lazy" width="800" height="600" alt="工具物馆"></div>
       <div class="modal-header-info">
         <div class="mh-tag">其他作品 · 2023-2025</div>
         <h2>工具物馆 · 概念书</h2>
@@ -2263,7 +2376,7 @@
         <h4>创作背景</h4>
         <p>在生活中是否会时常有一个场景，满满一柜子的工具，在我们真正需要使用的时候却不知道如何使用？又或许在书店买的工具书，却没有一件趁手的工具？而当人们提出一个问题，一本书，究竟要如何制作才能被人称之为书呢？《工具物馆》会为你们解答。</p>
         <div class="modal-gallery">
-          <img src="project_images/工具物馆_full.jpg" alt="工具物馆完整展示" class="full-width">
+          <img data-src="media/eafc4c483115.jpg" decoding="async" loading="lazy" width="957" height="2400" alt="工具物馆完整展示" class="full-width">
         </div>
         <h4>设计理念</h4>
         <p>这是一本囊括了制作者我在制作手作书的时候对于工艺和工具介绍的了解和归纳而制作成的工具书，它既是过程，也是结果。有别于平常工具书，这本书同时还是一个传统制书的工具包。</p>
@@ -2275,7 +2388,7 @@
 
   <div id="modal-14" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content" onclick="event.stopPropagation()">
-      <div class="modal-hero-img"><img src="project_images/国画合集.png" alt="国画"></div>
+      <div class="modal-hero-img"><img data-src="media/a5f876a010fd.webp" decoding="async" loading="lazy" width="2400" height="1350" alt="国画"></div>
       <div class="modal-header-info">
         <div class="mh-tag">其他作品</div>
         <h2>国画作品</h2>
@@ -2285,34 +2398,42 @@
         <h4>作品合集</h4>
         <p>系列国画创作，涵盖花鸟、人物、山水等多种题材，以传统笔墨技法展现东方美学意境，在传承中融入个人风格与当代表达。</p>
         <div class="modal-gallery">
-          <img src="project_images/国画_p164.png" alt="国画作品合集" class="full-width">
+          <img data-src="media/bbc58b79886b.webp" decoding="async" loading="lazy" width="2400" height="1625" alt="国画作品合集" class="full-width">
         </div>
         <h4>水乡</h4>
         <p>以水墨写意手法描绘江南水乡风貌，青瓦白墙、乌篷小舟，墨色浓淡之间勾勒出水乡的宁静与诗意。</p>
         <div class="modal-gallery">
-          <img src="project_images/国画_p165.jpeg" alt="国画·水乡" class="full-width">
+          <img data-src="media/145bdfe981b1.webp" decoding="async" loading="lazy" width="1680" height="1600" alt="国画·水乡" class="full-width">
         </div>
         <h4>报春</h4>
         <p>红梅傲雪绽放，翠鸟振翅飞来，以工笔与写意相结合的手法，表现春日生机盎然的自然景象。</p>
         <div class="modal-gallery">
-          <img src="project_images/国画_p166.jpeg" alt="国画·报春" class="full-width">
+          <img data-src="media/e8e5b8a45b2b.webp" decoding="async" loading="lazy" width="1004" height="2150" alt="国画·报春" class="full-width">
         </div>
         <h4>喜上眉梢</h4>
         <p>以梅花与喜鹊为主题，取"喜上眉梢"之吉祥寓意，笔墨苍劲有力，花枝疏密有致，展现传统花鸟画的韵味。</p>
         <div class="modal-gallery">
-          <img src="project_images/国画_p167.jpeg" alt="国画·喜上眉梢" class="full-width">
-          <img src="project_images/国画_p168.jpeg" alt="国画·喜上梅梢" class="full-width">
+          <img data-src="media/e5efab7b1b0f.webp" decoding="async" loading="lazy" width="986" height="2160" alt="国画·喜上眉梢" class="full-width">
+          <img data-src="media/413c8d3eef26.webp" decoding="async" loading="lazy" width="1108" height="2400" alt="国画·喜上梅梢" class="full-width">
         </div>
         <h4>大吉</h4>
         <p>以雄鸡为主题，取"大吉大利"之美好寓意。笔墨酣畅，雄鸡昂首挺立，神态威武，展现传统写意花鸟的笔墨功力。</p>
         <div class="modal-gallery">
-          <img src="project_images/国画_p169.jpeg" alt="国画·大吉" class="full-width">
+          <img data-src="media/f989682d4a45.webp" decoding="async" loading="lazy" width="1628" height="1928" alt="国画·大吉" class="full-width">
         </div>
       </div>
     </div>
   </div>
 
   <script>
+    // Only request gallery files when the visitor opens this tab or project.
+    function loadImages(container) {
+      container.querySelectorAll('img[data-src]').forEach(img => {
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
+      });
+    }
+
     // ===== PAGE TAB SWITCHING =====
     function switchTab(tabName) {
       document.querySelectorAll('.nav-tab').forEach(tab => {
@@ -2321,6 +2442,7 @@
       });
       document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
       const targetPage = document.getElementById('page-' + tabName);
+      loadImages(targetPage);
       targetPage.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -2350,7 +2472,9 @@
 
     // ===== MODAL =====
     function openModal(modalId) {
-      document.getElementById(modalId).classList.add('active');
+      const modal = document.getElementById(modalId);
+      loadImages(modal);
+      modal.classList.add('active');
       document.body.style.overflow = 'hidden';
       document.getElementById('globalCloseBtn').style.display = 'flex';
     }
@@ -2518,7 +2642,7 @@
     }
 
     // ===== INIT =====
-    window.addEventListener('load', () => {
+    document.addEventListener('DOMContentLoaded', () => {
       initStripScroll();
       observeAnimations();
       triggerVisibleAnimations();
